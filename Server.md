@@ -46,3 +46,8 @@ Delete binding host-key
 ```
 rm ~/.ssh/known_hosts
 ```
+
+## Unpack tgz
+```
+tar -zxvf archive.tgz
+```
