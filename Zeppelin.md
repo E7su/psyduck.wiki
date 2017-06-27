@@ -23,3 +23,12 @@ bin/zeppelin-daemon.sh upstart
 vim /usr/lib/zeppelin/conf/zeppelin-site.xml
 vim /usr/lib/zeppelin/conf/shiro.ini
 ```
+
+## Notebook Storage in local Git repository
+```
+<property>
+  <name>zeppelin.notebook.storage</name>
+  <value>org.apache.zeppelin.notebook.repo.GitNotebookRepo</value>
+  <description>notebook persistence layer implementation</description>
+</property>
+```
