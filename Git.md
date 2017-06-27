@@ -77,3 +77,8 @@ git config --global core.editor vim
 ```
 git branch -d testing
 ```
+
+## Show remote repositories
+```
+git remote -v
+```
