@@ -42,7 +42,7 @@ scp -r root@localhost:/home/user/tmp/dir .
 dpkg-query -L
 ```
 
-Delete binding host-key
+## Delete binding host-key
 ```
 rm ~/.ssh/known_hosts
 ```
@@ -50,4 +50,9 @@ rm ~/.ssh/known_hosts
 ## Unpack tgz
 ```
 tar -zxvf archive.tgz
+```
+
+## Print env variables
+```
+printenv <имя_переменной>
 ```
