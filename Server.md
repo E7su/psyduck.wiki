@@ -56,3 +56,13 @@ tar -zxvf archive.tgz
 ```
 printenv <имя_переменной>
 ```
+
+## Check if a command succeeded
+```bash
+some_command
+if [ $? -eq 0 ]; then
+    echo OK
+else
+    echo FAIL
+fi
+```
