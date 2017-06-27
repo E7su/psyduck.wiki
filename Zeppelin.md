@@ -1,8 +1,8 @@
 ## 
 
 ## Install Zeppelin
-[Download Zeppelin](https://zeppelin.apache.org/download.html)
-[Install Zeppelin](http://zeppelin.apache.org/docs/0.7.2/install/install.html)
+-[Download Zeppelin](https://zeppelin.apache.org/download.html)
+-[Install Zeppelin](http://zeppelin.apache.org/docs/0.7.2/install/install.html)
 
 ## Zeppelin env variables
 ```bash
