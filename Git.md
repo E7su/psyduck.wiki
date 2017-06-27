@@ -27,7 +27,7 @@
 ```
 
 ## Config
-```
+```bash
 [user]
         name = Etsu
         email = etsu4296@gmail.com
@@ -44,19 +44,26 @@
 
 
 ## Настройка автора коммитов в git и добавление ключа
-```
+```bash
 git config --global user.name "<name>"
 git config --global user.email <email>
 git config --list
 
 ssh-keygen -t rsa -b 4096 -C "<email>"
 eval "$(ssh-agent -s)"
+```
+On Linux:
+```
+ssh-add ~/.ssh/id_rsa
+```
+On Mac:
+```bash
 ssh-add -K ~/.ssh/id_rsa
 pbcopy < ~/.ssh/id_rsa.pub
 ```
 
 ## Изменение автора коммита (если нечего терять :) )
-```
+```bash
 git log --graph
 git rebase -i <hash>  # от предыдущего
 git log
@@ -68,24 +75,29 @@ git log --graph
 ```
 
 ## For VIM!
-```
+```bash
 sudo update-alternatives --config editor
 git config --global core.editor vim
 ```
 
 ## Удаление ветки testing
-```
+```bash
 git branch -d testing
 ```
 
 ## Show remote repositories
-```
+```bash
 git remote -v
 ```
 
 ## Rename git branch locally and remotely
-```
+```bash
 git branch -m old_branch new_branch         # Rename branch locally    
 git push origin :old_branch                 # Delete the old branch    
 git push --set-upstream origin new_branch # Push the new branch, set local branch to track the new remote
+```
+
+## Print only commit's timestamps
+```bash
+git log -n1 --format="%at
 ```
