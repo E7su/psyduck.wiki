@@ -26,6 +26,9 @@ vim /usr/lib/zeppelin/conf/shiro.ini
 
 ## Notebook Storage in local Git repository
 ```
+vim /usr/lib/zeppelin/conf/zeppelin-site.xml
+```
+```
 <property>
   <name>zeppelin.notebook.storage</name>
   <value>org.apache.zeppelin.notebook.repo.GitNotebookRepo</value>
