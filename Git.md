@@ -67,7 +67,8 @@ If you aren't already running an ssh agent you will get the following message:
 In that situation, you can start one and set your environment up thusly
 ```bash
 eval $(ssh-agent)
-ssh-add```
+ssh-add
+```
 
 
 
