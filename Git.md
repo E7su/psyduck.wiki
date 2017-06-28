@@ -62,6 +62,15 @@ ssh-add -K ~/.ssh/id_rsa
 pbcopy < ~/.ssh/id_rsa.pub
 ```
 
+If you aren't already running an ssh agent you will get the following message:
+```Could not open a connection to your authentication agent.```
+In that situation, you can start one and set your environment up thusly
+```bash
+eval $(ssh-agent)
+ssh-add```
+
+
+
 ## Изменение автора коммита (если нечего терять :) )
 ```bash
 git log --graph
