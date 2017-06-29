@@ -45,7 +45,7 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 ```bash
 vim /usr/lib/zeppelin/conf/zeppelin-env.sh
 ```
-```
+```bash
 export SPARK_HOME=/usr/lib/spark2 
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export PYSPARK_PYTHON=/usr/bin/python3 
