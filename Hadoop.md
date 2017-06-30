@@ -21,7 +21,7 @@
 ```
 
 ## Install Hadoop Pseudo
-```
+```bash
 sudo apt-get update
 sudo apt-get install lxc lxc-templates systemd-services cgroup-bin   bridge-utils debootstrap
 vim /etc/apt/sources.list.d/cloudera.list 
@@ -33,7 +33,7 @@ aptitude install hadoop-conf-pseudo
 ```
 
 ## Start all
-```
+```bash
 /etc/init.d/hadoop-hdfs-namenode start
 /etc/init.d/hadoop-hdfs-secondarynamenode start
 /etc/init.d/hadoop-hdfs-datanode start
@@ -42,7 +42,7 @@ less /var/log/hadoop-yarn/yarn-yarn-resourcemanager-skylake.log
 ```
 
 ## Install Java
-```
+```bash
 aptitude search java | grep 7
 sudo add-apt-repository ppa:webupd8team/java
 aptitude update
@@ -56,7 +56,7 @@ java -version
 ```
 
 ## Start namenode
-```
+```bash
 wget www.us.apache.org/dist/hadoop/common/hadoop-1.0.3/hadoop-1.0.3-bin.tar.gz
 sudo aptitude update
 /etc/init.d/hadoop-hdfs-namenode start
@@ -67,7 +67,7 @@ vim /etc/hadoop/conf/hdfs-site.xml
 ```
 
 ## Start Yarn's resourcemanager
-```
+```bash
 /etc/init.d/hadoop-yarn-resourcemanager start
 /etc/init.d/hadoop-yarn-resourcemanager status
 less /var/log/hadoop-yarn/yarn-yarn-resourcemanager-skylake.log 
@@ -75,14 +75,14 @@ vim /etc/hadoop/conf/yarn-site.xml
 ```
 
 ## Start Flink's application on Yarn
-```
+```bash
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 
 mvn package && /home/temp/flink-1.2.0/bin/flink run --class TestRecordsCounter --classpath file:///home/temp/flink-1.2.0/lib/ --jobmanager yarn-cluster -yn 2 ./target/test-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
 ## Tmp
-```
+```bash
 ip a
 ls -la /var/lib/hadoop-hdfs/cache/hdfs/dfs/name/in_use.lock
 netstat -tlnp | grep 80
@@ -111,12 +111,12 @@ dpkg -l
 ```
 
 ## Kill Yarn application
-```
+```bash
 yarn application --kill application_1495181670677_0002
 ```
 
 ## Java update alternatives
-```
+```bash
 ps fax | grep java
 /usr/lib/jvm/default-java/bin/java
 /usr/lib/jvm/default-java/bin/java -version
@@ -126,10 +126,10 @@ update-alternatives --set java /usr/lib/jvm/java-8-oracle/jre/bin/java
 ```
 
 ## Disable HDFS Permissions for Hadoop Development
-```
+```bash
 vim /etc/hadoop-0.20/conf.empty/hdfs-site.xml 
 ```
-```
+```xml
   <property>
     <name>dfs.permissions</name>
     <value>false</value>
