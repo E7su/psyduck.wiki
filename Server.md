@@ -90,3 +90,8 @@ http://help.ubuntu.ru/wiki/screen
 # Crontab
 ## Отправка писем на почту об успешности выполнения скрипта
 http://help.ubuntu.ru/wiki/mta
+
+#TR
+```
+tr -d "\n"
+```
