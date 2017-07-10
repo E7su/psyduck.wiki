@@ -99,3 +99,9 @@ tr -d "\n"
 
 ## Users
 [Add user](http://yapro.ru/web-master/unix/useradd.html)
+
+## Deb
+```
+sudo apt-get install devscripts autoconf automake libtool autotools-dev dpkg-dev fakeroot
+
+```
