@@ -95,3 +95,7 @@ http://help.ubuntu.ru/wiki/mta
 ```
 tr -d "\n"
 ```
+
+
+## Users
+[Add user](http://yapro.ru/web-master/unix/useradd.html)
