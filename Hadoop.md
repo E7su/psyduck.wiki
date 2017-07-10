@@ -135,3 +135,14 @@ vim /etc/hadoop-0.20/conf.empty/hdfs-site.xml
     <value>false</value>
   </property>
 ```
+
+
+## START
+```
+/usr/lib/spark2/conf/hive-site.xml
+/etc/hadoop/conf/yarn-site.xml
+/etc/hadoop/conf.cloudera.yarn/core-site.xml
+hadoop -version
+# spark version
+vim /usr/lib/spark2/RELEASE
+```
