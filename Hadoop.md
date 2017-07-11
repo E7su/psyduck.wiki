@@ -146,3 +146,12 @@ hadoop -version
 # spark version
 vim /usr/lib/spark2/RELEASE
 ```
+
+Diagnostic Messages for this Task:
+Error: Java heap space
+
+FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.mr.MapRedTask
+```
+yarn.nodemanager.vmem-check-enabled=false
+yarn.nodemanager.pmem-check-enabled=false
+```
