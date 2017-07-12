@@ -105,3 +105,8 @@ tr -d "\n"
 sudo apt-get install devscripts autoconf automake libtool autotools-dev dpkg-dev fakeroot
 
 ```
+
+## restart ClickHouse
+```
+/etc/init.d/clickhouse-server restart
+```
