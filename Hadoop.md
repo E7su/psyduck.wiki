@@ -174,3 +174,41 @@ load data inpath <<'specify inputpath'>> into table <<tablename>>;
 hive -e "show partitions <<database_name>>.<<table_name>>" > tmp
 wc -l tmp
 ```
+## Parameters
+```
+set hive.exec.dynamic.partition=true;
+set hive.exec.dynamic.partition.mode=nonstrict;
+set hive.exec.max.dynamic.partitions=300000;
+set hive.exec.max.dynamic.partitions.pernode=30000;
+set hive.exec.max.created.files=100000;
+set hive.exec.parallel=true;
+set hive.enforce.bucketing=true;
+set hive.enforce.sorting=true;
+set hive.groupby.orderby.position.alias=true;
+set hive.groupby.skewindata=true;
+set hive.optimize.bucketmapjoin = true;
+set hive.optimize.bucketmapjoin.sortedmerge = true;
+set hive.optimize.index.filter=true;
+set hive.optimize.sort.dynamic.partition=true;
+set hive.optimize.insert.dest.volume=true; -- Hive 1.0+
+set hive.stats.dbclass=fs;
+set hive.stats.fetch.column.stats=true;
+set hive.stats.fetch.partition.stats=true;
+set hive.stats.autogather=true;
+
+set mapreduce.job.reduce.slowstart.completedmaps=0.9;
+set mapreduce.map.memory.mb=4916;
+set mapreduce.map.java.opts=-Xmx3686m;
+set mapreduce.reduce.memory.mb=4916;
+set mapreduce.reduce.java.opts=-Xmx3686m;
+set mapreduce.task.io.sort.mb=1536;
+
+set yarn.app.mapreduce.am.command-opts=-Xmx3072m;
+set yarn.app.mapreduce.am.resource.mb=4096;
+set yarn.nodemanager.resource.memory-mb=36864;
+set yarn.nodemanager.vmem-pmem-ratio=4;
+set yarn.nodemanager.vmem-check-enabled=false;
+set yarn.nodemanager.pmem-check-enabled=false;
+set yarn.scheduler.minimum-allocation-mb=2048;
+set yarn.scheduler.maximum-allocation-mb=36864;
+```
