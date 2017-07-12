@@ -110,3 +110,9 @@ sudo apt-get install devscripts autoconf automake libtool autotools-dev dpkg-dev
 ```
 /etc/init.d/clickhouse-server restart
 ```
+
+## create simlink
+```
+ln -s /opt/directory /home/symlink-to-opt-dir
+chown -h user:group /home/symlink-to-opt-dir
+```
