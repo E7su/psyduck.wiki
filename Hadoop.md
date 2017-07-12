@@ -168,3 +168,9 @@ show describe table <<table_name>>;
 ```
 load data inpath <<'specify inputpath'>> into table <<tablename>>; 
 ```
+
+## Get count of partitions
+```
+hive -e "show partitions <<database_name>>.<<table_name>>" > tmp
+wc -l tmp
+```
