@@ -155,3 +155,16 @@ FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.mr.Ma
 yarn.nodemanager.vmem-check-enabled=false
 yarn.nodemanager.pmem-check-enabled=false
 ```
+
+# Hive
+```
+show databases;
+use <<database_name>>;
+show tables;
+show create table <<table_name>>;
+show describe table <<table_name>>;
+```
+## Load data from HDFS to Hive
+```
+load data inpath <<'specify inputpath'>> into table <<tablename>>; 
+```
