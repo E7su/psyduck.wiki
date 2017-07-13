@@ -212,3 +212,10 @@ set yarn.nodemanager.pmem-check-enabled=false;
 set yarn.scheduler.minimum-allocation-mb=2048;
 set yarn.scheduler.maximum-allocation-mb=36864;
 ```
+
+## Export env for Spark-SQL
+```
+export YARN_CONF_DIR=/etc/hadoop/conf
+export HADOOP_CONF_DIR=/etc/hadoop/conf
+export SPARK_HOME=/usr/lib/spark2 
+```
