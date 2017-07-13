@@ -219,3 +219,43 @@ export YARN_CONF_DIR=/etc/hadoop/conf
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export SPARK_HOME=/usr/lib/spark2 
 ```
+
+## Create test table with multiple partitions
+### create table from file
+```
+CREATE EXTERNAL TABLE IF NOT EXISTS test.test_data_input
+(
+id int,
+col2 string,
+col3 string
+)
+
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+LINES TERMINATED BY '\n'
+STORED AS TEXTFILE
+LOCATION '/etl/data_test';
+```
+
+### create partitioned table
+```
+CREATE TABLE test.test_data_orc
+(
+id int,
+col2 string,
+col3 string
+) PARTITIONED BY (part1 string, part2 string)
+stored as orc;
+```
+
+### insert table to table
+```
+INSERT INTO TABLE test.test_data_orc PARTITION(part1, part2)
+SELECT
+ id,
+ col2,
+ col3,
+ col2 as part1,
+ col3 as part2
+FROM test.test_data_input;
+```
