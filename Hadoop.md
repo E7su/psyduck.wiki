@@ -219,6 +219,10 @@ export YARN_CONF_DIR=/etc/hadoop/conf
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export SPARK_HOME=/usr/lib/spark2 
 ```
+### Start Spark-SQL
+```
+./spark-sql --master yarn
+```
 
 ## Create test table with multiple partitions
 ### create table from file
