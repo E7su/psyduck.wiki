@@ -117,7 +117,7 @@ ln -s /opt/directory /home/symlink-to-opt-dir
 chown -h user:group /home/symlink-to-opt-dir
 ```
 
-Tmux
+# Tmux
 ```
 Очень хороший способ запустить tmux:
 tmux attach || tmux new — делая так, вы сперва пытаетесь подключиться к уже существующему серверу tmux, если он существует; если такого ещё нет — создаёте новый.
