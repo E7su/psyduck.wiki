@@ -111,3 +111,8 @@ git push --set-upstream origin new_branch # Push the new branch, set local branc
 ```bash
 git log -n1 --format="%at
 ```
+
+## remote origin already exists
+```
+https://stackoverflow.com/questions/10904339/github-fatal-remote-origin-already-exists
+```
