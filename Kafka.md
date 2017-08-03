@@ -94,3 +94,32 @@ ls /consumers
 ```
 ./bin/zookeeper-shell.sh localhost:2181 ls /consumers | tr ', ' ' \n' | tr '[' '\n' | tr ']' ' ' > tmp
 ```
+
+## Setting up a multi-broker cluster
+```
+cp config/server.properties config/server-1.properties
+cp config/server.properties config/server-2.properties
+```
+```	
+config/server-1.properties:
+    broker.id=1
+    listeners=PLAINTEXT://:9093
+    log.dir=/tmp/kafka-logs-1
+```
+``` 
+config/server-2.properties:
+    broker.id=2
+    listeners=PLAINTEXT://:9094
+    log.dir=/tmp/kafka-logs-2
+```
+```	
+bin/kafka-server-start.sh config/server-1.properties &
+```
+```
+bin/kafka-server-start.sh config/server-2.properties &
+```
+
+## Create partitioned topic
+```
+bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 3 --topic partitioned-topic
+```
