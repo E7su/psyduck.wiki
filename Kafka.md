@@ -123,3 +123,15 @@ bin/kafka-server-start.sh config/server-2.properties &
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 3 --topic partitioned-topic
 ```
+
+# Check
+## Check Kafka
+```
+netstat -tlnp | grep 9092
+
+```
+## Check Zookeeper
+```
+netstat -tlnp | grep 2181
+
+```
