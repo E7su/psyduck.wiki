@@ -126,6 +126,7 @@ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -
 
 # Docs
 [Kafka](https://kafka.apache.org/documentation/)
+
 [Reassign Partitions](https://cwiki.apache.org/confluence/display/KAFKA/Replication+tools#Replicationtools-6.ReassignPartitionsTool)
 
 # Check
