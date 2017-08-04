@@ -123,6 +123,10 @@ bin/kafka-server-start.sh config/server-2.properties &
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 3 --topic partitioned-topic
 ```
+## Get info about topic
+```	
+bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic test
+```
 
 # Docs
 [Kafka](https://kafka.apache.org/documentation/)
