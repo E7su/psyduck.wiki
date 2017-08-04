@@ -133,6 +133,8 @@ bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic test
 
 [Reassign Partitions](https://cwiki.apache.org/confluence/display/KAFKA/Replication+tools#Replicationtools-6.ReassignPartitionsTool)
 
+[Post Deployment](http://docs.confluent.io/current/kafka/post-deployment.html)
+
 # Check
 ## Check Kafka
 ```
