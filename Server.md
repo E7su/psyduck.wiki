@@ -104,6 +104,10 @@ tr -d "\n"
 ```
 sudo apt-get install devscripts autoconf automake libtool autotools-dev dpkg-dev fakeroot
 
+
+```
+```
+sudo dpkg -i zip_3.0-4_i386.deb
 ```
 
 ## restart ClickHouse
