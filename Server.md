@@ -149,3 +149,6 @@ q — выход из «режима копирования».
 ```
 md5sum filename
 ```
+
+## Build deb-packages
+[https://habrahabr.ru/post/78094/](Build deb-packages)
