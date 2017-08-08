@@ -162,3 +162,5 @@ md5sum filename
 ```
 find ./ -name 'conf'
 ```
+
+[Debian](http://qref.sourceforge.net/Debian/quick-reference/ch-package.ru.html)
