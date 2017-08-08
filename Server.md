@@ -163,4 +163,14 @@ md5sum filename
 find ./ -name 'conf'
 ```
 
+## Откуда у пакета растут руки
+```
+apt-cache policy spark
+```
+## Откат пакета если он из репы
+```
+apt install ololo-spark2=0.1-5
+```
+
+
 [Debian](http://qref.sourceforge.net/Debian/quick-reference/ch-package.ru.html)
