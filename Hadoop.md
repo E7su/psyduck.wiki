@@ -263,3 +263,5 @@ SELECT
  col3 as part2
 FROM test.test_data_input;
 ```
+
+[Install Hadoop](https://archive.cloudera.com/cdh5/cdh/5/hadoop/hadoop-project-dist/hadoop-common/SingleCluster.html)
