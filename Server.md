@@ -157,3 +157,8 @@ md5sum filename
 ## Build deb-packages
 [https://habrahabr.ru/post/78094/](Build deb-packages)
 [Dirs](https://www.debian.org/doc/manuals/maint-guide/dother.ru.html)
+
+## Find
+```
+find ./ -name 'conf'
+```
