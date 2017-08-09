@@ -172,5 +172,9 @@ apt-cache policy spark
 apt install ololo-spark2=0.1-5
 ```
 
+## Find str in files
+```
+grep -I "str"
+```
 
 [Debian](http://qref.sourceforge.net/Debian/quick-reference/ch-package.ru.html)
