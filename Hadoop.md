@@ -219,6 +219,15 @@ export YARN_CONF_DIR=/etc/hadoop/conf
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export SPARK_HOME=/usr/lib/spark2 
 ```
+
+For w! (/usr/bin/spark2-submit: строка 27: /usr/bin/spark-class: Нет такого файла или каталога):
+```
+export HADOOP_CONF_DIR=share/doc/hadoop/api/org/apache/hadoop/conftemp@skylake:~/Projects/spark_build
+export SPARK_HOME=/usr/lib/spark2
+/spark2$ spark2-submit --version
+```
+
+
 ### Start Spark-SQL
 ```
 ./spark-sql --master yarn
