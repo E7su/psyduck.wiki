@@ -279,3 +279,8 @@ FROM test.test_data_input;
 ```
 ALTER TABLE database_name.table_name set SERDEPROPERTIES ('serialization.format' = '1');
 ```
+
+## Add column
+```
+ALTER TABLE table_name ADD COLUMNS (`column_name` int);
+```
