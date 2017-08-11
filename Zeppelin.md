@@ -40,6 +40,7 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 [Download Zeppelin](https://zeppelin.apache.org/download.html)
 
 [Install Zeppelin](http://zeppelin.apache.org/docs/0.7.2/install/install.html)
+[Build Zeppelin from source](http://zeppelin.apache.org/docs/snapshot/install/build.html)
 
 ## Zeppelin env variables
 ```bash
