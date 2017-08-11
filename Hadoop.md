@@ -274,3 +274,8 @@ FROM test.test_data_input;
 ```
 
 [Install Hadoop](https://archive.cloudera.com/cdh5/cdh/5/hadoop/hadoop-project-dist/hadoop-common/SingleCluster.html)
+
+## Change format
+```
+ALTER TABLE database_name.table_name set SERDEPROPERTIES ('serialization.format' = '1');
+```
