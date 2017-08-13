@@ -8,3 +8,15 @@
 string = ast.literal_eval(string)
 assert type(new_dict) is dict
 ```
+
+## Read multiple parameters from console
+```
+def main():
+    a, b = map(int, input().split())
+    res = a + b
+    print(res)
+
+
+if __name__ == "__main__":
+    main()
+```
