@@ -178,3 +178,4 @@ grep -I "str"
 ```
 
 [Debian](http://qref.sourceforge.net/Debian/quick-reference/ch-package.ru.html)
+[tar](https://inside-it.ru/10-komand-tar-s-primerami-dlya-sozdaniya-raspakovki-arhivov-v-linux/)
