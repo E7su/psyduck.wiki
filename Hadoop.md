@@ -284,3 +284,13 @@ ALTER TABLE database_name.table_name set SERDEPROPERTIES ('serialization.format'
 ```
 ALTER TABLE table_name ADD COLUMNS (`column_name` int);
 ```
+
+[https://spark.apache.org/docs/latest/monitoring.html#metrics](Spark Metrics)
+```
+# Enable Graphite
+*.sink.graphite.class=org.apache.spark.metrics.sink.GraphiteSink
+*.sink.graphite.host=hostname
+*.sink.graphite.port=port
+*.sink.graphite.period=10
+*.sink.graphite.prefix=super.mega.prefix
+```
