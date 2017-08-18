@@ -100,6 +100,11 @@ tr -d "\n"
 ## Users
 [Add user](http://yapro.ru/web-master/unix/useradd.html)
 
+## Groups of the user
+```
+groups <username>
+```
+
 ## Deb
 ```
 sudo apt-get install devscripts autoconf automake libtool autotools-dev dpkg-dev fakeroot
