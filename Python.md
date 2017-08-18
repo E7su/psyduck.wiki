@@ -20,3 +20,9 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## Which BLAS we use in out numpy and spark
+```
+>>> import numpy as np
+>>> np.show_config()
+```
