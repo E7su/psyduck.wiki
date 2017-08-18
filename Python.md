@@ -10,7 +10,7 @@ assert type(new_dict) is dict
 ```
 
 ## Read multiple parameters from console
-```
+```python
 def main():
     a, b = map(int, input().split())
     res = a + b
@@ -22,7 +22,7 @@ if __name__ == "__main__":
 ```
 
 ## Which BLAS we use in out numpy and spark
-```
->>> import numpy as np
->>> np.show_config()
+```python
+import numpy as np
+np.show_config()
 ```
