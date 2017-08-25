@@ -155,6 +155,7 @@ FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.mr.Ma
 yarn.nodemanager.vmem-check-enabled=false
 yarn.nodemanager.pmem-check-enabled=false
 ```
+[Old cloudera](http://archive-primary.cloudera.com/cdh5/cdh/5/)
 
 # Hive
 ```
