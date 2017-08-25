@@ -294,3 +294,10 @@ ALTER TABLE table_name ADD COLUMNS (`column_name` int);
 *.sink.graphite.period=10
 *.sink.graphite.prefix=super.mega.prefix
 ```
+
+# Presto
+## Run presto
+```
+cd presto-PRESTO_WORKER
+./bin/launcher --config ./etc/worker.config.properties --data-dir /var/lib/presto run
+```
