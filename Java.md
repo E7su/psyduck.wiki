@@ -340,3 +340,22 @@ class Main {
   }
 }
 ```
+
+## Modifiers
+```java
+
+// модификаторы protected и private не применимы к классам верхнего уровня
+public class ModifiersDemo {
+    // доступ отовсюду
+    public static void visibleEverywhere() {}
+
+    // доступ только для классов наследников и классов текущего пакета
+    protected static void inSubclasses() {}
+
+    // (отсутствие модификатора) доступ только в пределах пакета
+    static void inPackage() {}
+
+    // доступ только в пределах класса
+    private void inClass() {}
+}
+```
