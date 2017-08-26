@@ -677,3 +677,39 @@ public class OrderServiceImpl
 }
 
 ```
+```java
+package java.lang;
+
+public interface CharSequence {
+
+    int  length();
+    char charAt(int index);
+    CharSequence subSequence(int start, int end);
+}
+```
+```java
+package java.lang;
+
+public interface Appendable {
+
+    Appendable append(CharSequence csq);
+    Appendable append(CharSequence csq, int start, int end);
+    Appendable append(char c);
+}
+```
+```java
+package java.lang;
+
+@FunctionalInterface
+public interface Runnable {
+    void run();
+}
+```
+```java
+package java.lang;
+
+@FunctionalInterface
+public interface Comparator<T> {
+    int compare(T o1, T o2);
+}
+```
