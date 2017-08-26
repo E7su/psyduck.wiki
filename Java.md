@@ -456,6 +456,37 @@ for (DayOfWeek day : DayOfWeek.values()) {
 }
 ```
 
+## Inheritance
+```java
+package java.lang;
+
+// Наследоваться можно только от одного класса
+// Унаследованный класс автоматически получает все поля и методы класса
+// Пользоваться ими может как он сам, 
+//        так и другие классы программы (с учётом модификаторов доступа)
+// Иерархия наследования может быть произвольной глубины
+
+// В класс наследника можно добавлять поля и методы, тем самым расширяя родительский класс
+// Методы также можно переопределять 
+//                 (завести в классе наследника метод с такими же названием и параметрами, 
+//                                                                   как в базовом классе)
+// Тип возвращаемого значения должен быть аналогичным 
+//                    или подтипом возвращаемого значения метода базового класса, а также 
+//                              модификатор доступа должен быть тем же или более открытым
+
+public final class BigDecimal extends Number {
+
+    public int intValue() {
+        //...
+    }
+
+    // no shortValue() method,
+    // it's inherited from Number
+
+    // bd.intValue() bd.shortValue()
+}
+```
+
 ## Inheritance & Override
 ```java
 package java.lang;
@@ -463,6 +494,10 @@ package java.lang;
 public final class StringBuilder
     extends AbstractStringBuilder {
     
+    // Переопределение метода append, принимающего строку
+    // Возвращаемый StringBuilder - подкласс AbstractStringBuilder
+    // Иначе, если бы тип возвращаемого значения не совпал, была бы ошибка компиляции
+    // Сигнатуры методов не должны расходиться
     @Override
     public StringBuilder append(String str){
         // ...
@@ -477,27 +512,56 @@ public final class StringBuilder
 ```java
 package java.lang;
 
+// Создание экземпляра класса наследника всегда включает в себя 
+//                     инициализацию базового класса т.е. вызов его конструктора
+// Когда у базового класса есть конструктор без параметров, то компилятор
+// автоматически поставит его вызов в начало тела конструктора класса наследника
 public final class StringBuilder
     extends AbstractStringBuilder {
     
+    // Вызов конструктора с параметрами необходимо указывать явно
     public StringBuilder() {
+        // Вызов конструктора суперкласса должен идти перед другим кодом,
+        // размещённым в конструкторе
         super(16);
     }
     
     @Override
     public StringBuilder append(String str) {
+        // Вызов реализации из метода базового класса, 
+        // несмотря на наличие переопределённой версии метода в текущем классе
         super.append(str);
+        // Использование ключевого слова super разрешено только в теле класса наследника
+        // Поэтому из класса наследника всегда 
+        //                        будет вызываться только переопределённая версия метода
         return this;
     }
     
     // ...
 }
 ```
+## java.lang.Object
+```java
+package java.lang;
+
+public final class String /*extends Object*/ {
+    // ...
+}
+```
 
 ## Extends Object
-- equals()
-- toString()
-- hashCode()
+- equals() - сравнение по содержимому (массивы все ещё сравниваются по ссылке)
+- toString() - обычно java.lang.Object@35fe45
+- hashCode() - для хранения объектов в хэш-таблицах вычисляет хэш-код объекта
+
+```
+Если два объекта равны с точки зрения equals, 
+                                     то у них должны быть одинаковые хэш-коды
+Поэтому либо переопределять и equals() и hashCode(), либо не переопределять вовсе
+```
+```
+Модификатор native означает что реализация данного метода в нативном Сишном коде
+```
 
 ## Override equals()
 ```java
@@ -510,6 +574,10 @@ public final class String /*extends Object*/ {
         if (this == anObject) {
             return true;
         }
+     
+        // instanceof - проверяет, является ли объект, находящийся по ссылке
+        //                                 экземпляром класса или подклассом
+        // null instanceof -> false
         if (anObject instanceof String) {
             String other = (String)anObject;
             // ...
@@ -519,26 +587,6 @@ public final class String /*extends Object*/ {
     // ...
 }
 ```
-
-## Interface
-```java
-package org.stepic.java.orders;
-
-import java.time.LocalDate;
-
-public interface OrderService {
-    Order[] getOrdersByClient(long clientId);
-    
-    // Order[] getOrdersByClient(long clientId, LocalDate date);
-    
-    default Order[] getOrdersByClient(
-            long clientId, LocalDate date) {
-        Order[] allOrders = getOrdersByClient(clientId);
-        return Orders.filterByDate(allOrders, date);
-    }
-}
-```
-
 
 ## Read from console
 ```java
@@ -571,4 +619,61 @@ public class ModifiersDemo {
     // доступ только в пределах класса
     private void inClass() {}
 }
+```
+
+## Abstract Class
+```java
+// Если класс объявлен как абстрактный, то нельзя создавать его экземпляры
+// Создать можно только экземпляр класса наследника, не являющийся абстрактным
+
+// В абстрактном классе могут быть методы без реализации (абстрактные)
+// Все неабстрактные классы-наследники должны предоставить реализацию 
+//                                                абстрактного методаё
+// Наличие неабстрактных методов в абстрактном классе приводит к ошибке компиляции
+
+// Задачи, которые решают абстрактные классы:
+// - определяют набор публичных методов
+// - могут содержать непубличные поля и методы (детали реализации)
+
+```
+## Interface
+```java
+// Все методы интерфейса публичны и абстрактны
+// Поля в интерфейсе могут быть только public static final (константы)
+// Ничего непубличного объявить в интерфейсе нельзя
+// Могут быть статические публичные методы (с Java8)
+package org.stepic.java.orders;
+
+import java.time.LocalDate;
+
+public interface OrderService {
+    Order[] getOrdersByClient(long clientId);
+    
+    // Чтобы при добавлении нового интерфейса не отъезжал код,
+    // завязанный на старый, добавлена реализация default-методов
+    // Order[] getOrdersByClient(long clientId, LocalDate date);
+    
+    default Order[] getOrdersByClient(
+            long clientId, LocalDate date) {
+        Order[] allOrders = getOrdersByClient(clientId);
+        return Orders.filterByDate(allOrders, date);
+    }
+}
+```
+
+```java
+// В Java можно объявлять классы, реализующие множество интерфейсов
+// Реализуемые классом интерфейсы перечисляются после
+//                  ключевого слова implements через запятую
+// Класс может реализовывать интерфейсы 
+//               вдобавление к наследованию от произвольного класса
+public class OrderServiceImpl
+       extends ServiceBase
+       implements OrderService {
+
+    public Order[] getOrdersByClient(long clientId) {
+        // ...
+    }
+}
+
 ```
