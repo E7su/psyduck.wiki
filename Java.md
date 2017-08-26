@@ -282,6 +282,21 @@ public class BigInteger {
 
 }
 ```
+## Methods
+```java
+package java.lang;
+
+public final class Integer {
+
+    private final int value;
+
+    public int intValue() {
+        return value;
+    }
+
+    // ...
+}
+```
 
 ## Enums
 ```java
