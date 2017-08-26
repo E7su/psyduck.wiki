@@ -686,11 +686,14 @@ public class OrderServiceImpl
 ```java
 package java.lang;
 
+// Последовательность символов
 public interface CharSequence {
 
-    int  length();
-    char charAt(int index);
-    CharSequence subSequence(int start, int end);
+    int length();  // длина последовательности
+    char charAt(int index);  // запрос символа по индексу
+    CharSequence subSequence(int start, int end);  // взятие подпоследовательности
+
+// Реализации CharSequence -  String и StringBuilder
 }
 ```
 ```java
@@ -705,7 +708,10 @@ public interface Appendable {
 ```
 ```java
 package java.lang;
+// Абстрактное нечто, которое можно запустить :)
 
+// У функциональных интерфейсов единственный абстрактный метод
+// Если добавить аннотацию, то компилятор это проверит
 @FunctionalInterface
 public interface Runnable {
     void run();
@@ -713,6 +719,10 @@ public interface Runnable {
 ```
 ```java
 package java.lang;
+// Умеет сравнивать пары объектов и говорить, какое из них больше
+// Если первый объект < второго, то возвращается отрицательное число
+//                    ==                         0
+//                    >                          положительное
 
 @FunctionalInterface
 public interface Comparator<T> {
