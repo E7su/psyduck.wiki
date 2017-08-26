@@ -935,7 +935,7 @@ java.lang.ArrayIndexOutOfBoundsException
 java.lang.ArithmeticException  // деление на ноль
 ```
 ### Собственное исключение
-```
+```java
 public class CalculatorException extends RuntimeException {
 
     public CalculatorException(String message) {
