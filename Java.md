@@ -403,18 +403,31 @@ public class Collections {
 ```java
 package java.time;
 
+// Перечисления - это полноценный ссылочный тип
+// Его можно воспринимать как класс с фиксированным количеством экземпляров
+// Перечисленные в enum значения эквиваленты public static final полям класса
 public enum DayOfWeek {
     MONDAY,  // <- public static final
     TUESDAY,
     WEDNESDAY,
-    THURSDAY,
+    THURSDAY(args),
     FRIDAY,
     SATURDAY,
     SUNDAY;
     
     // fields, methods
+    // В перечислениях можно объявлять fields, methods как в обычном классе
+
+    // Можно также объявить констуктор, в том числе принимающий параметры
+    // Тогда в объявлении нужно описать эти параметры
 }
 
+// В любом перечислении доступны методы name(), ordinal(),
+//                                      а также статический метод values()
+
+// name - возвращает строку (имя элемента перечисления как в исходном коде)
+// ordinal - порядковый номер элемента, начиная с 0 как в исходном коде
+// values - массив возможных перечислений в том же порядке
 for (DayOfWeek day : DayOfWeek.values()) {
     System.out.println(day.ordinal() + " " + day.name());
 }
