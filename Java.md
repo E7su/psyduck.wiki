@@ -857,3 +857,104 @@ new FileInputStream("not_existing_file");
 // Его можно обработать, но лучше этого не делать, 
 //    т.к. предпринять что-то разумное в данной ситуации проблематично :)
 ```
+```java
+// Исключение в Java - это объект, экземпляр какого-то класса, который
+// наследуется от java.lang.Throwable, который наследуется от Object
+// Ключевое св-во экземпляров java.lang.Throwable - возможность быть брошенными
+
+// Бросание - ключевое слово throw и объект типа Throwable
+// Stack Trace определяется тем где был создан экземпляр исключения,
+//                                  а не тем, где оно было выброшено
+throw new IllegalStateException(
+"Invalid user. " +
+"Please replace user and continue.");
+```
+```java
+// Exception Classification:
+//   Исключительные ситуации в JVM
+     java.lang.Error
+
+//   Исключительные ситуации в пользовательском коде
+//       Проверяемые (checked)
+         java.lang.Exception
+
+//       Непроверяемые (unchecked)
+         java.lang.RuntimeException
+
+
+// Er -> Th
+// Re -> Ex -> Th
+```
+```java
+java.lang.Error
+
+java.lang.OutOfMemoryError
+java.lang.NoClassDefFoundError
+java.lang.VerifyError  // что-то не так с байт-кодом
+// JVM плохо, но не настолько чтобы умереть
+// Такие исключения не надо обрабатывать, помочь JVM уже ничем не получится
+```
+```java
+// Exception и RuntimeException - ошибки уровня программы
+// Некорректные параметры, некорректные состояния, недопустимые действия
+// Можно пытаться обрабатывать :)
+
+// За Exception следит компилятор, 
+//                       например, следующий код не скомпилится:
+import java.io.IOException;
+public class ExceptionDemo {
+    public void someMethod() {
+        // ...
+        throw new IOException("Failed to read file");
+        // ...
+    }
+}
+
+// Для компиляции в этом же методе должен быть обработчик
+//      данного исключения, либо на методе должно быть явно написано
+//                            что из него может вылетать IOException 
+//         (нужно вешать throws на все методы, вызывающие наш метод)
+// Таким образом, компилятор обеспечивает, что в сигнатуре метода 
+// видны все проверяемые исключения, которые могут из него вылетать
+// Их может быть несколько (через запятую)
+import java.io.IOException;
+public class ExceptionDemo {
+    public void someMethod() throws IOException {
+        // ...
+        throw new IOException("Failed to read file");
+        // ...
+    }
+}
+```
+```java
+java.lang.RuntimeException
+// Такие исключения могут вылететь в любой части программы
+
+java.lang.NullPointerException
+java.lang.ArrayIndexOutOfBoundsException
+java.lang.ArithmeticException  // деление на ноль
+```
+### Собственное исключение
+```
+public class CalculatorException extends RuntimeException {
+
+    public CalculatorException(String message) {
+        super(message);
+    }
+
+    public CalculatorException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+```
+```java
+public class CalculatorImpl implements Calculator {
+
+    @Override
+    public double calculate(String expr) {
+        // ...
+        throw new CalculatorException("Unsupported operator found");
+        // ...
+    }
+}
+```
