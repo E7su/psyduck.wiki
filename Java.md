@@ -958,3 +958,20 @@ public class CalculatorImpl implements Calculator {
     }
 }
 ```
+## Try-Catch
+```java
+for (;;) {
+    System.out.print("Enter expression: ");
+    String expr = readUserInput();
+    if (expr == null || "exit".equalsIgnoreCase(expr)) {
+        break;
+    }
+    try {
+        double result = calculator.calculate(expr);
+        System.out.println("Result: " + result);
+    } catch (CalculatorException e) {
+        System.out.print("Bad expression: " + e.getMessage());
+        System.out.print("Please try again: ");
+    }
+}
+```
