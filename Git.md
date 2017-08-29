@@ -27,7 +27,7 @@
 ```
 
 ## Config
-```bash
+```
 [user]
         name = Etsu
         email = etsu4296@gmail.com
@@ -44,36 +44,19 @@
 
 
 ## Настройка автора коммитов в git и добавление ключа
-```bash
+```
 git config --global user.name "<name>"
 git config --global user.email <email>
 git config --list
 
 ssh-keygen -t rsa -b 4096 -C "<email>"
 eval "$(ssh-agent -s)"
-```
-On Linux:
-```
-ssh-add ~/.ssh/id_rsa
-```
-On Mac:
-```bash
 ssh-add -K ~/.ssh/id_rsa
 pbcopy < ~/.ssh/id_rsa.pub
 ```
 
-If you aren't already running an ssh agent you will get the following message:
-```Could not open a connection to your authentication agent.```
-In that situation, you can start one and set your environment up thusly
-```bash
-eval $(ssh-agent)
-ssh-add
-```
-
-
-
 ## Изменение автора коммита (если нечего терять :) )
-```bash
+```
 git log --graph
 git rebase -i <hash>  # от предыдущего
 git log
@@ -85,34 +68,24 @@ git log --graph
 ```
 
 ## For VIM!
-```bash
+```
 sudo update-alternatives --config editor
-git config --global core.editor vim
 ```
 
 ## Удаление ветки testing
-```bash
+```
 git branch -d testing
 ```
 
-## Show remote repositories
-```bash
-git remote -v
+## Merge
 ```
-
-## Rename git branch locally and remotely
-```bash
-git branch -m old_branch new_branch         # Rename branch locally    
-git push origin :old_branch                 # Delete the old branch    
-git push --set-upstream origin new_branch # Push the new branch, set local branch to track the new remote
-```
-
-## Print only commit's timestamps
-```bash
-git log -n1 --format="%at
-```
-
-## remote origin already exists
-```
-https://stackoverflow.com/questions/10904339/github-fatal-remote-origin-already-exists
+git checkout master
+git pull
+git checkout <branch>
+git rebase master
+git push origin :<branch> -- удаляет ветку branch в удаленном репозитории 
+git checkout master
+git merge --no-ff <branch>
+git tag <tag>
+git push origin master <tag>
 ```
