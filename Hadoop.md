@@ -235,7 +235,6 @@ export SPARK_HOME=/usr/lib/spark2
 ```
 
 ## Check OpenBLAS on Spark
-```
 - Install OpenBLAS
   - `yum install libgfortran`
   - Note: OpenBLAS contains *both* BLAS and LAPACK routines.  So in the end, we can create softlinks for the standard BLAS and LAPACK shared library locations.
@@ -266,7 +265,7 @@ export SPARK_HOME=/usr/lib/spark2
     - Grab PID of actual java process for Spark
     - `lsof -p PID | grep 'blas'`
     - Should be pointing to OpenBLAS.
-```
+
 
 ## Create test table with multiple partitions
 ### create table from file
