@@ -172,6 +172,13 @@ find ./ -name 'conf'
 ```
 apt-cache policy spark
 ```
+
+## Просмотр пакетов из deb-репы
+```
+apt-cache policy python-numpy
+apt-cache policy python-scipy
+```
+
 ## Откат пакета если он из репы
 ```
 apt install ololo-spark2=0.1-5
