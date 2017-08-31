@@ -255,7 +255,7 @@ export SPARK_HOME=/usr/lib/spark2
       
   - Test if setup properly:
     - `./bin/spark-shell`
-        ```
+        ```python
         import com.github.fommil.netlib.BLAS
         println(BLAS.getInstance().getClass().getName())
         ```
@@ -269,7 +269,7 @@ export SPARK_HOME=/usr/lib/spark2
 
 ## Create test table with multiple partitions
 ### create table from file
-```
+```sql
 CREATE EXTERNAL TABLE IF NOT EXISTS test.test_data_input
 (
 id int,
@@ -285,7 +285,7 @@ LOCATION '/etl/data_test';
 ```
 
 ### create partitioned table
-```
+```sql
 CREATE TABLE test.test_data_orc
 (
 id int,
@@ -296,7 +296,7 @@ stored as orc;
 ```
 
 ### insert table to table
-```
+```sql
 INSERT INTO TABLE test.test_data_orc PARTITION(part1, part2)
 SELECT
  id,
@@ -310,12 +310,12 @@ FROM test.test_data_input;
 [Install Hadoop](https://archive.cloudera.com/cdh5/cdh/5/hadoop/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
 ## Change format
-```
+```sql
 ALTER TABLE database_name.table_name set SERDEPROPERTIES ('serialization.format' = '1');
 ```
 
 ## Add column
-```
+```sql
 ALTER TABLE table_name ADD COLUMNS (`column_name` int);
 ```
 
