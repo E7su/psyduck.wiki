@@ -228,6 +228,10 @@ export SPARK_HOME=/usr/lib/spark2
 /spark2$ spark2-submit --version
 ```
 
+## For Spark-SQL if java.io.IOException: Not a file: hdfs:// ...
+```
+set mapreduce.input.fileinputformat.input.dir.recursive=true
+```
 
 ### Start Spark-SQL
 ```
