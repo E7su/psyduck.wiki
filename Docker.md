@@ -313,3 +313,21 @@ docker images
 docker run -it --rm image-from-dockerfile
 echo $0
 ```
+
+## Удалить все образы, не помеченные тегами:
+```
+docker rmi $(docker images | grep '^<none>' | awk '{print $3}')
+```
+альтернативная команда:
+```
+docker rmi $(docker images -f "dangling=true" -q)
+```
+В Dockerfile избегайте команд  apt-get upgrade и  apt-get dist-upgrade, оптимальный синтаксис команды для установки пакетов выглядит так:
+```
+RUN apt-get update && apt-get install -y \
+    bzr \
+    cvs \
+    git \
+    mercurial \
+    subversion
+```
