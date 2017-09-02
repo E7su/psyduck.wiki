@@ -138,4 +138,39 @@ exit
 sudo su
 # YEAH!
 ```
+
+## Data volumes
 Для хранения данных можно использовать [data volumes](https://docs.docker.com/engine/admin/volumes/volumes/), фактически, файлы в этом случае также хранятся в директориях хоста, но Docker определяет путь хранения самостоятельно. Как и в случае с монтированием директорий хоста, файлы и директории в data volumes сохраняются, даже если контейнер, который их использует, был удален.
+```bash
+docker run -v /srv -t --rm ubuntu:16.04
+echo 'Hello World!' > /srv/message
+cat /srv/message
+docker run -v /srv -t --rm ubuntu:16.04
+cat /srv/message
+# No such file or directory
+# Для каждого контейнера создаются собственные data volumes
+# Поэтому разные контейнеры не видят файл
+
+# Фиксится созданием data volume container
+docker create -v /srv --name store ubuntu:16.04 /bin/true
+# - create - отличается от run тем, что после создания контейнера он не стартует
+docker ps -a  # список контейнеров
+# для доступа к томам этого контейнера
+docker run -it --rm --volumes-from store ubuntu:16.04
+echo 'Hello World!' > /srv/message
+cat /srv/message
+exit
+docker run -it --rm --volumes-from store ubuntu:16.04
+cat /srv/message
+# Hello World!
+```
+
+Docker[никогда не удаляет](https://docs.docker.com/engine/admin/volumes/volumes/) data volumes, даже если контейнеры, которые их создали, удалены.
+Для того чтобы посмотреть список осиротевших томов, используйте команду:
+```
+docker volume ls -qf dangling=true
+```
+Для удаления таких томов:
+```
+docker volume rm $(docker volume ls -qf dangling=true)
+```
