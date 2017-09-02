@@ -26,6 +26,8 @@ sudo visudo -c
 sudo dscl . append /Groups/wheel GroupMembership whale
 ```
 
+[Install Docker](https://docs.docker.com/engine/installation/)
+
 ## Install Docker on Debian Jessie  
 ```
 apt-get update  
@@ -50,4 +52,16 @@ sudo vim /etc/apt/sources.list # change bunsenlabs -> jessie
 sudo apt-get update
 sudo apt-get install docker-ce
 sudo docker run hello-world
+```
+
+## Example
+```
+sudo docker run --rm parseq/hello-docker <message>
+```
+```
+Контейнер может быть запущен в режиме демона (ключ -d) и на переднем плане (foreground). Во втором случае можно присоединить к контейнеру терминал и взаимодействовать с ним в интерактивном режиме:
+
+docker run --rm --name stepik-task -it ubuntu:14.04
+
+Ключ --name задает имя создаваемому контейнеру, а ключ --rm указывает на то, что после завершения работы контейнер будет удален
 ```
