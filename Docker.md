@@ -289,3 +289,27 @@ docker history myimage
 ```
 docker commit --change "ENTRYPOINT python3" create-image-from-container my-new-image-with-python
 ```
+
+## Dockerfile
+```
+vim Dockerfile
+```
+```
+# Из какого базового образа создаём новый образ
+FROM ubuntu:16.04
+
+LABEL maintainer="Etsu"
+# Change etrypoint from bash to sh
+ENTRYPOINT ["/bin/sh"]
+```
+### Сборка образа
+```
+# -t определяет имя создаваемого образа
+
+# обязательный параметр - директория сборки
+# все файлы данной директории кэшируются
+docker build -t image-from-dockerfile .
+docker images
+docker run -it --rm image-from-dockerfile
+echo $0
+```
