@@ -195,3 +195,4 @@ docker exec -it <container-name> bash
 docker exec -it <container-name> env TERM=xterm bash
 ```
 В версии 1.13 проблема была устранена.
+
