@@ -210,7 +210,7 @@ none - отключает взаимодействие между контейн
 host - сетевое устройство хоста переносится напрямую в контейнер
 bridge - (по умолчанию) контейнер получает собственный IP-адрес
 
-## Взаимодействие контейнеров
+## Взаимодействие контейнеров с помощью сетевого взаимодействия
 Контейнеры взаимодействуют с собой так, как если бы они находились в одной сети.
 ```
 docker run -it --rm --name one ubuntu:16.04
@@ -243,4 +243,49 @@ docker network inspect <custom> | more
 ## Подключение контейнера при запуске к сети
 ```
 docker run -it --rm --name one --network=custom ubuntu:16.04
+```
+В собственной сети можно обращаться по DNS именам
+
+## Создание образов:
+* из контейнеров
+* с использованием Dockerfile
+
+## Список образов в системе
+```
+docker images
+```
+## Список контейнеров
+```
+docker ps -a
+```
+## Создание образа из контейнера
+```
+docker run -it --name image-from-container ubuntu:16.04
+cd root
+echo mytext > test
+ls
+cat test
+# mytext
+exit
+```
+```
+# имя контейнера, затем имя создаваемого образа
+docker commit image-from-container myimage
+docker images
+```
+```
+docker run -it --rm myimage
+cat /root/test
+# mytext
+exit
+```
+## Посмотреть как операции были проделаны при создании образа
+```
+docker history myimage
+```
+Трудно воспроизводить на другой машине, использование Dockerfile делает создание образов более воспроизводимым
+
+## Создать образ убунту с точкой входа python 3
+```
+docker commit --change "ENTRYPOINT python3" create-image-from-container my-new-image-with-python
 ```
