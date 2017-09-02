@@ -196,3 +196,51 @@ docker exec -it <container-name> env TERM=xterm bash
 ```
 В версии 1.13 проблема была устранена.
 
+### Показать список сетей
+```
+docker network ls
+```
+```
+NETWORK ID          NAME                DRIVER              SCOPE
+9caebecec50d        bridge              bridge              local
+fce8b20b68cb        host                host                local
+fc8c32f13841        none                null                local
+```
+none - отключает взаимодействие между контейнерами (если нужно изолировать контейнер и заблокировать сетевое взаимодействие)
+host - сетевое устройство хоста переносится напрямую в контейнер
+bridge - (по умолчанию) контейнер получает собственный IP-адрес
+
+## Взаимодействие контейнеров
+Контейнеры взаимодействуют с собой так, как если бы они находились в одной сети.
+```
+docker run -it --rm --name one ubuntu:16.04
+ifconfig
+ip route
+ping 8.8.8.8
+nc <ip_two>
+# > Hello from one!
+```
+```
+docker run -it --rm --name two ubuntu:16.04
+ifconfig
+nc -l 12345
+# < Hello from one!
+```
+Возможно взаимодействие контейнеров только по IP адресу. Чтобы обращаться по имени нужна кастомная сеть.
+
+Минусы bridge:
+- контейнеры могут обращаться друг к другу только по IP адресу
+- все контейнеры попадают в одну сеть (нет изолированности, это небезопасно)
+
+## Создание собственной сети
+```
+docker create <custom>
+```
+## Просмотр параметров сети
+```
+docker network inspect <custom> | more
+```
+## Подключение контейнера при запуске к сети
+```
+docker run -it --rm --name one --network=custom ubuntu:16.04
+```
