@@ -234,7 +234,7 @@ nc -l 12345
 
 ## Создание собственной сети
 ```
-docker create <custom>
+docker network create <custom>
 ```
 ## Просмотр параметров сети
 ```
