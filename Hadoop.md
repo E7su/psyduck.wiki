@@ -238,6 +238,15 @@ set mapreduce.input.fileinputformat.input.dir.recursive=true
 ./spark-sql --master yarn
 ```
 
+### Spark-sql like Hive
+```
+"spark.executor.instances": "17",
+"spark.executor.cores": "1",
+"spark.executor.memory": "6g",
+"spark.sql.shuffle.partitions": "90",
+"spark.task.cpus": "1"
+```
+
 ## Check OpenBLAS on Spark
 - Install OpenBLAS
   - `yum install libgfortran`
