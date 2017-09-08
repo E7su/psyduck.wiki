@@ -63,3 +63,12 @@ class MoneyBox:
     def add(self, v):
         self.value = self.value + v
 ```
+
+## Check instance
+```python
+isinstance(x,y)
+```
+## Check class
+```
+type()
+```
