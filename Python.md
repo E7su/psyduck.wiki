@@ -35,8 +35,10 @@ class Song:
         self.song = song
         self.tags = []
 
+
     def add_tags(self, *args):
         self.tags.extend(args)
+
 
 song1 = Song("artist_name1", "song_name2")
 song1.add_tags("tag1", "tag2")
