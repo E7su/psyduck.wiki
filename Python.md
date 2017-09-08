@@ -26,3 +26,23 @@ if __name__ == "__main__":
 import numpy as np
 np.show_config()
 ```
+
+## Classes
+```
+class Song:
+    def __init__(self, artist, song):
+        self.artist = artist
+        self.song = song
+        self.tags = []
+
+    def add_tags(self, *args):
+        self.tags.extend(args)
+
+song1 = Song("artist_name1", "song_name2")
+song1.add_tags("tag1", "tag2")
+
+song2 = Song("artist_name3", "song_name4")
+song2.add_tags("tag3", "tag4")
+
+song2.tags
+```
