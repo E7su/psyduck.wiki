@@ -120,7 +120,7 @@ sudo dpkg -i zip_3.0-4_i386.deb
 /etc/init.d/clickhouse-server restart
 ```
 
-## create simlink
+## create symlink
 ```
 ln -s /opt/directory /home/symlink-to-opt-dir
 chown -h user:group /home/symlink-to-opt-dir
