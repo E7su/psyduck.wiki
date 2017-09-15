@@ -341,6 +341,11 @@ ALTER TABLE table_name ADD COLUMNS (`column_name` int);
 *.sink.graphite.period=10
 *.sink.graphite.prefix=super.mega.prefix
 ```
+##И добавить магическую строчку в $SPARK_HOME/conf/spark-defaults.conf
+```
+spark.metrics.namespace ${spark.app.name}
+```
+
 
 # Presto
 ## Run presto
