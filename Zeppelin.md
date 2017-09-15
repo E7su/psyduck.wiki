@@ -76,3 +76,9 @@ vim /usr/lib/zeppelin/conf/zeppelin-site.xml
   <description>notebook persistence layer implementation</description>
 </property>
 ```
+
+## After build tar will be here
+```
+cd zeppelin-distribution/target/
+ls zeppelin-0.8.0-SNAPSHOT.tar.gz
+``
