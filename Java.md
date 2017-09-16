@@ -1015,13 +1015,13 @@ for (;;) {
     }
 }
 ```
-```
+```java
 // Для любых типов exception (как проверяемых, так и непроверяемых), кроме runtime
 catch (Exception e)
 // Поймает все exception, в том числе, виртуальной машины
 catch (Throwable t)
 ```
-```
+```java
 try {
     // ...
 } catch (FirstException e) {
@@ -1037,7 +1037,7 @@ try {
     e.printStackTrace();
 }
 ```
-```
+```java
 // В блоке finally обычно занимаются освобождением ресурсов (закрытием файлов, снятием блокировок)
 // Finally не является обработчиком исключений
 InputStream is = new FileInputStream("a.txt");
