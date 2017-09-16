@@ -1010,10 +1010,86 @@ for (;;) {
         double result = calculator.calculate(expr);
         System.out.println("Result: " + result);
     } catch (CalculatorException e) {
-        System.out.print("Bad expression: " + e.getMessage());
+        System.out.print("Bad expression: " + e.getMessage());  // без стек-трейсов
         System.out.print("Please try again: ");
     }
 }
 ```
+```
+// Для любых типов exception (как проверяемых, так и непроверяемых), кроме runtime
+catch (Exception e)
+// Поймает все exception, в том числе, виртуальной машины
+catch (Throwable t)
+```
+```
+try {
+    // ...
+} catch (FirstException e) {
+    e.printStackTrace();
+} catch (FirstException e) {
+    e.printStackTrace();
+}
+
+// since Java 7 can be replaced with:
+try {
+    // ...
+} catch (FirstException | SecondException e) {
+    e.printStackTrace();
+}
+```
+```
+// В блоке finally обычно занимаются освобождением ресурсов (закрытием файлов, снятием блокировок)
+// Finally не является обработчиком исключений
+InputStream is = new FileInputStream("a.txt");
+try {
+    readFromInputStream(is);
+} finally {
+    is.close();
+}
+// Если в finally случилось исключение, то потеряется исключение из блока try, hotfix на это:
+// Исключение из finally здесь явно отлавливается и игнорируется чтобы не перебивать исходную ошибку
+InputStream is = new FileInputStream("a.txt");
+try {
+    readFromInputStream(is);
+} finally {
+    try {
+        is.close();
+    } catch (IOException e) {
+        // ignore
+    }
+}
+// Но в Java 7 добавили плюшку в виде трая с ресурсами:
+try (InputStream is =
+        new FileInputStream("a.txt")) {
+    readFromInputStream(is);
+}
+// После ключевого слова try в круглых скобках выделяются ресурсы,
+//                       с которыми будет работать этот блок (если несколько, то через ;)
+// Гарантируется, что при выходе из блока все ресурсы будут освобождены
+// Будет вызван close() для всех ресурсов даже если exception не будет (как finally),
+// но exception из close() не перебьёт, а будет добавлен в качестве заглушенного (suppressed)
+// Смахивает на этот код:
+InputStream is = new FileInputStream("a.txt");
+try {
+    readFromInputStream(is);
+} catch (Throwable t) {
+    try {
+        is.close();
+    } catch (Throwable t2) {
+        t.addSuppressed(t2);
+    }
+    throw t;
+}
+is.close();
+
+// Ресурс - любой объект, реализующий java.lang.AutoCloseable
+package java.lang;
+public interface AutoCloseable {
+    void close() throws Exception;
+}
+// Можно реализовывать этот интерфейс в своих классах и 
+//                     тогда можно будет их использовать в блоке try с ресурсами
+```
+
 
 ## Pass by reference or pass by value
