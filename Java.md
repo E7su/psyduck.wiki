@@ -1091,5 +1091,21 @@ public interface AutoCloseable {
 //                     тогда можно будет их использовать в блоке try с ресурсами
 ```
 
+## Оборачивание исключения
+```java
+try {
+    // code throwing MyException
+} catch (NumberFormatException e) {
+    throw new CalculatorException(e);
+}
+```
+
+```java
+String string = object == null
+        ? "null"
+        : object.toString();
+
+System.out.println(string);
+```
 
 ## Pass by reference or pass by value
