@@ -22,5 +22,12 @@ xargs -I {} -P 60 bash -c "whoami"
  xargs -I {} -P 60 echo "whoami" 
 ```
 
+## Magic for xargs if input is one sting
+```
+tr " " "\n"
+
+echo "one teo three" | tr " " "\n" | xargs -I {} echo HELLO {}
+```
+
 # Set
 [Set Params](https://sites.google.com/site/bashhackers/commands/set)
