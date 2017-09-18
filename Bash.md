@@ -21,3 +21,6 @@ xargs -I {} -P 60 bash -c "whoami"
 ```
  xargs -I {} -P 60 echo "whoami" 
 ```
+
+# Set
+[Set Params](https://sites.google.com/site/bashhackers/commands/set)
