@@ -189,6 +189,11 @@ apt install ololo-spark2=0.1-5
 grep -I "str"
 ```
 
+## Chage editor for crontab
+```
+EDITOR=vim crontab -e
+```
+
 [Debian](http://qref.sourceforge.net/Debian/quick-reference/ch-package.ru.html)
 [tar](https://inside-it.ru/10-komand-tar-s-primerami-dlya-sozdaniya-raspakovki-arhivov-v-linux/)
 
