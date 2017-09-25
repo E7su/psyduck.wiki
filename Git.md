@@ -89,3 +89,8 @@ git merge --no-ff <branch>
 git tag <tag>
 git push origin master <tag>
 ```
+
+## Add remote repository
+```
+git remote add origin git://
+```
