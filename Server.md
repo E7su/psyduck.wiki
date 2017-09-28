@@ -217,3 +217,30 @@ $_	— Специальная переменная, содержит после�
 ```
 
 [Управление общими библиотеками](https://www.ibm.com/developerworks/ru/library/l-lpic1-v3-102-3/index.html)
+
+
+
+## OpenBLAS
+### Install
+```
+apt-get install libopenblas-base
+```
+## Update alternatives
+```
+update-alternatives --config liblapack.so.3
+update-alternatives --config libblas.so.3
+```
+```
+ldconfig -v -p | grep 'blas\|lapack'
+```
+### ~/.bashrc
+```
+export LD_LIBRARY_PATH=/usr/lib/liblapack.so:/usr/lib/libblas.so
+```
+```
+source ~/.bashrc 
+```
+
+```
+dpkg -L libopenblas-base
+```
