@@ -353,3 +353,6 @@ spark.metrics.namespace ${spark.app.name}
 cd presto-PRESTO_WORKER
 ./bin/launcher --config ./etc/worker.config.properties --data-dir /var/lib/presto run
 ```
+
+## Compile Apache Hadoop on Linux
+http://www.ercoppa.org/posts/how-to-compile-apache-hadoop-on-ubuntu-linux.html
