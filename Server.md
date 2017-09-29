@@ -233,6 +233,13 @@ update-alternatives --config libblas.so.3
 ```
 ldconfig -v -p | grep 'blas\|lapack'
 ```
+```
+docker@8e709b2f0263:/$ ldconfig -v -p | grep 'blas\|lapack'
+	libopenblas.so.0 (libc6,x86-64) => /usr/lib/libopenblas.so.0
+	liblapack.so.3 (libc6,x86-64) => /usr/lib/liblapack.so.3
+	libblas.so.3 (libc6,x86-64) => /usr/lib/libblas.so.3
+
+```
 ### ~/.bashrc
 ```
 export LD_LIBRARY_PATH=/usr/lib/liblapack.so:/usr/lib/libblas.so
