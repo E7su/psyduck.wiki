@@ -258,3 +258,59 @@ dpkg -L libopenblas-base
 import com.github.fommil.netlib.BLAS
 println(BLAS.getInstance().getClass().getName())
 ```
+
+<pre>
+/usr/lib/spark2/bin/spark-shell 
+</pre>
+
+В Spark:
+<pre>
+import com.github.fommil.netlib.BLAS
+println(BLAS.getInstance().getClass().getName())
+</pre>
+
+Должно быть что-то такое в результате:
+<pre>
+root@hadoop-spark-linx-4:/usr/lib/spark2# bin/spark-shell 
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+17/09/29 13:09:44 WARN util.Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+17/09/29 13:09:44 WARN util.Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+17/09/29 13:09:46 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark context Web UI available at http://192.168.58.37:4042
+Spark context available as 'sc' (master = local[*], app id = local-1506679784411).
+Spark session available as 'spark'.
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 2.2.0
+      /_/
+         
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_131)
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> import com.github.fommil.netlib.BLAS
+import com.github.fommil.netlib.BLAS
+
+scala> println(BLAS.getInstance().getClass().getName())
+com.github.fommil.netlib.NativeSystemBLAS
+
+scala> 
+</pre>
+
+Затем в соседней консоли проверить BLAS
+<pre>
+ps aux | grep spark | awk {'print $2'} | xargs -I {} lsof -p {} | grep 'blas'
+</pre>
+
+<pre>
+root@hadoop-spark-linx-4:~# ps aux | grep spark | awk {'print $2'} | xargs -I {} lsof -p {} | grep 'blas'
+java    16904 root  mem    REG              252,4 23058832    397704 /usr/lib/openblas-base/libblas.so.3
+python3 39584 root  mem    REG     252,4 23058832    397704 /usr/lib/openblas-base/libblas.so.3
+python3 48722 root  mem    REG     252,4 23058832    397704 /usr/lib/openblas-base/libblas.so.3
+root@hadoop-spark-linx-4:~# ps aux | grep 48722
+root     18950  0.0  0.0  13092  2444 pts/23   S+   13:55   0:00 grep --color=auto 48722
+root     48722  0.0  0.0 2077916 46976 pts/0   Sl   Sep28   0:10 /usr/bin/python3 /tmp/zeppelin_pyspark-5203630845051626048.py 41260 20200
+</pre>
