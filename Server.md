@@ -251,3 +251,10 @@ source ~/.bashrc
 ```
 dpkg -L libopenblas-base
 ```
+
+```
+/usr/lib/spark2/bin/spark-shell 
+
+import com.github.fommil.netlib.BLAS
+println(BLAS.getInstance().getClass().getName())
+```
