@@ -314,3 +314,62 @@ root@hadoop-spark-linx-4:~# ps aux | grep 48722
 root     18950  0.0  0.0  13092  2444 pts/23   S+   13:55   0:00 grep --color=auto 48722
 root     48722  0.0  0.0 2077916 46976 pts/0   Sl   Sep28   0:10 /usr/bin/python3 /tmp/zeppelin_pyspark-5203630845051626048.py 41260 20200
 </pre>
+
+
+## Install maxvolpy without pip
+```
+# user
+git clone https://bitbucket.org/muxas/maxvolpy
+scp -r maxvolpy user@host:/tmp
+```
+```
+# to server
+ssh user@host
+cp -r maxvolpy /usr/bin
+cd /usr/bin/nmaxvolpy
+```
+```
+# user
+# https://pypi.python.org/pypi/Cython/
+scp Cython-0.27.1.tar.gz user@host:/tmp
+```
+```
+# server (try to install Cython)
+tar -xzvf Cython-0.27.1.tar.gz
+cp -r Cython-0.27.1 /usr/bin
+cd /usr/bin/Cython-0.27.1
+
+python3 setup.py install
+# if mistakes:
+apt-get install python3-dev
+apt-get install build-essential
+
+python3 setup.py install
+```
+```
+# server (try to install maxvolpy)
+cd /usr/bin/maxvolpy
+python3 setup.py install
+# if mistakes like:
+# /usr/bin/ld: cannot find -llapack
+# /usr/bin/ld: cannot find -lblas
+# try to create symlinks
+# check ldconfig
+ldconfig -p | grep 'blas'
+#	libopenblas.so.0 (libc6,x86-64) => /usr/lib/libopenblas.so.0
+#	libf77blas.so.3 (libc6,x86-64) => /usr/lib/libf77blas.so.3
+#	libcblas.so.3 (libc6,x86-64) => /usr/lib/libcblas.so.3
+#	libblas.so.3 (libc6,x86-64) => /usr/lib/libblas.so.3
+cd /usr/lib
+ln -s /usr/lib/libblas.so.3 libblas.so
+ln -s /usr/lib/liblapack.so.3 liblapack.so
+ldconfig -p | grep 'blas'
+#	libopenblas.so.0 (libc6,x86-64) => /usr/lib/libopenblas.so.0
+#	libf77blas.so.3 (libc6,x86-64) => /usr/lib/libf77blas.so.3
+#	libcblas.so.3 (libc6,x86-64) => /usr/lib/libcblas.so.3
+#	libblas.so.3 (libc6,x86-64) => /usr/lib/libblas.so.3
+#	libblas.so (libc6,x86-64) => /usr/lib/libblas.so
+# and then try install maxvolpy again
+cd /usr/bin/maxvolpy
+python3 setup.py install
+```
