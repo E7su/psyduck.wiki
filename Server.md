@@ -372,5 +372,6 @@ ldconfig -p | grep 'blas'
 #	libblas.so (libc6,x86-64) => /usr/lib/libblas.so
 # and then try install maxvolpy again
 cd /usr/bin/maxvolpy
+apt-get install python3-setuptools
 python3 setup.py install
 ```
