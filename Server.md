@@ -363,6 +363,7 @@ ldconfig -p | grep 'blas'
 cd /usr/lib
 ln -s /usr/lib/libblas.so.3 libblas.so
 ln -s /usr/lib/liblapack.so.3 liblapack.so
+ldconfig
 ldconfig -p | grep 'blas'
 #	libopenblas.so.0 (libc6,x86-64) => /usr/lib/libopenblas.so.0
 #	libf77blas.so.3 (libc6,x86-64) => /usr/lib/libf77blas.so.3
