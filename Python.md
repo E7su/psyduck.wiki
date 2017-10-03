@@ -284,3 +284,121 @@ set()
 >>> flatten([1, [2], 3], 2)
 TypeError: flatten() takes 1 positional argument [...]
 ```
+
+## Ключевые аргументы: упаковка и распаковка
+```python
+def runner(cmd, **kwargs):
+    if kwargs.get("verbose", True):
+        print("Logging enabled")
+
+>>> runner("mysqld", limit=42)
+Logging enabled
+>>> runner("mysqld", **{"verbose": False})
+>>> options = {"verbose": False}
+>>> runner("mysqld", **options)
+```
+
+## Упаковка и распаковка
+```python
+# Присваивание
+acc = []
+seen = set()
+(acc, seen) = ([], set())
+
+# В качестве правого объекта можно использовать любой объект,
+# поддерживающий протокол итератора
+x, y, z = [1, 2, 3]
+x, y, z = {1, 2, 3}  # unordered
+x, y, z = "xyz"
+x, y = y, x  # по сути справа - tuple (y, x)
+
+# Скобки обычно опускают, но иногда они бывают полезны
+rectangle = (0, 0), (4, 4)
+(x1, y1), (x2, y2) = rectangle
+```
+
+### Расширенный синтаксис распаковки
+```python
+# В Python 3.0 можно юзать * (что-то мы распакуем, а что-то обратно запакуем)
+# rest всегда приводится к списку и копирует то, что справа
+>>> first, *rest = range(1, 5)
+>>> first, rest
+(1, [2, 3, 4])
+
+# * можно использовать в любом месте приложения
+>>> first, *rest, last = range(1, 5)
+>>> last
+4
+
+>>> first, *rest, last = [42]
+ValueError: need more than 1 values to unpack
+
+# Работает рекурсивно тоже
+>>> *_, (first, *rest) = [range(1, 5)] * 5
+>>> fisrt
+1
+
+https://www.python.org/dev/peps/pep-3132/
+```
+
+### Распаковка и цикл for
+```
+# Синтаксис распаковки работает и в цикле for, например:
+for a, *b in [range(4), range(2)]:
+    print(b)
+
+# [1, 2, 3]
+# [1]
+```
+
+### Распаковка и байткод
+```python
+>>> import dis
+>>> dis.dis("first, *rest, last = ('a', 'b', 'c')")
+     0 LOAD_CONST               4 (('a', 'b', 'c'))
+     3 UNPACK_EX              257
+     6 STORE_NAME               0 (first)
+     9 STORE_NAME               1 (rest)
+    12 STORE_NAME               2 (last)
+    15 LOAD_CONST               3 (None)
+    18 RETURN_VALUE
+# Мораль: присваивание в Python работает слева-направо
+>>> x, (x, y) = 1, (2, 3)  # не надо так писать :)
+>>> x
+2
+```
+```python
+>>> dis.dis("first, *rest, last = ['a', 'b', 'c']")
+     0 LOAD_CONST               0 (1)
+     3 LOAD_CONST               1 (2)
+     6 LOAD_CONST               2 (3)
+     9 BUILD_LIST               3
+    12 UNPACK_EX              257
+    15 STORE_NAME               0 (first)
+    18 STORE_NAME               1 (rest)
+    21 STORE_NAME               2 (last)
+    24 LOAD_CONST               3 (None)
+    27 RETURN_VALUE
+# Мораль: Синтаксически схожие конструкции могут 
+#         иметь различную семантику времени исполнения
+```
+
+### Упаковка и распаковка: резюме
+```python
+# Функции в Python могут принимать произвольное количество
+# позиционных и ключевых аргументов
+
+# Для объявления таких функций используется синтаксис упаковки,
+# а для вызова синтаксис распаковки
+>>> def f(*args, **kwargs):
+...     pass
+...
+>>> f(1, 2, 3, **{"foo":42})
+
+# Синтаксис распаковки также можно использовать при присваивании
+# нескольких аргументов в цикле for:
+>>> first, *rest = range(4)
+>>> for first, *rest in [range(4), range(2)]:
+...     pass
+...
+```
