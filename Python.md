@@ -664,3 +664,51 @@ map(lambda *args, argf)
 >>> [x for xs in nested for x in xs]  # flatten
 [0, 1, 2, 3, 4, 8, 9]
 ```
+
+## Функциональное программирование: генераторы множеств и словарей
+```python
+>>> {x % 7 for x in [1, 9, 16, -1, 2, 5]}
+{1, 2, 5, 6}
+>>> date = {"year": 2015, "month": "September", "day": ""}
+>>> {k: v for k, v in date.items() if v}
+{'month': 'September', 'year': 2015}
+>>> {x: x ** 2 for x in range(4)}
+{0: 0, 1: 1, 2: 4, 3: 9}
+```
+
+## Функциональное программирование: резюме
+* Наличие элементов функционального программирования позволяет компактно выражать вычисления
+* В Python есть типичные для функциональных языков:
+*  * анонимные функции lambda,
+*  * функции map, filter и zip,  
+*  * генераторы списков.
+* Синтаксис Python также поддерживает генерацию других типов коллекций: множеств и словарей
+
+## PEP-8 (python enhancement proposal)
+https://www.python.org/dev/peps/pep-0008/
+http://www.pocoo.org/internal/styleguide/
+
+Для сравнения на равенство
+* объектов используйте операторы == и !=,
+* синглтонов используйте is и is not,
+* булевых значений используйте сам объект или оператор not, например
+```python
+if foo:
+    # ...
+
+while not bar:
+    # ...
+```
+* проверяйте отсутствие элемента в словаре с помощью оператора not in
+```python
+if not key in d:  # Плохо
+if key not in d:  # Лучше
+```
+* Документируйте функции следующим образом:
+```python
+def something_useful(arg, **options):
+    """One-line summary.
+
+    Optional longer description of the function behaviour.
+    """
+```
