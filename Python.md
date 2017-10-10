@@ -927,3 +927,135 @@ def trace(func=None, *, handle=sys.stdout):
         return func(*args, **kwargs)
     return inner
 ```
+
+## "Теория" декораторов: резюме
+* Декоратор - способ модифицировать поведение функции, сохраняя читаемость кода
+* Декораторы бывают:
+* * без аргументов @trace
+* * с аргументами @trace(sys.stderr)
+* * с опциональными аргументами
+
+## Использование декораторов: @timethis
+```python
+def timethis(func=None, *, n_iter=100):
+    if func is None:
+        return lambda func: timethis(func, n_iter=n_iter)
+
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        print(func.__name__, end=" ... ")
+        acc = float("inf")
+        for i in range(n_iter):
+            tick = time.perf_counter()
+            result = func(*args, **kwargs)
+            acc = min(acc, time.perf_counter - tick)
+        print(acc)
+        return result
+    return inner
+
+result = timethis(sum)(range(10 ** 6))
+# sum ... 0.021247283742833462
+```
+
+## Использование декораторов: @profiled
+Профилирование для бедных :) считает количество вызовов функции
+```python
+def profiled(func):
+    @functools.wraps(func)
+    def inner(func, *args, **kwargs):
+        inner.ncalls += 1
+        return func(*args, **kwargs)
+
+    inner.ncalls = 0
+    return inner
+
+
+@profiled
+def identity(x):
+    return x
+
+
+# >>> identity(42)
+# 42
+
+# >>> identity.ncalls
+# 1
+```
+
+## Использование декораторов: @once
+Функция, которая делает что-то один раз.
+
+Данная реализация работает, только если внутренняя функция ничего не возвращает.
+Иначе нужно либо писать результат в атрибут, либо в переменную из объемлющей области видимости.
+```python
+def once(func):
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        if not inner.called:
+            func(*args, **kwargs)
+            inner.called = True
+    inner.called = False
+    return inner
+
+
+@once
+def initialize_settings():
+    print("Settings initialized.")
+
+
+# >>> initialize_settings()
+# Settings initialized.
+# >>> initialize_settings()
+#
+```
+
+## Использование декораторов: @memoized
+* Мемоизация - сохранение результатов выполнения функции для предотвращения избыточных вычислений.
+* Декоратор для автоматической мемоизации "любой" функции:
+```python
+# Неработающий (из-за изменяемости словарей, словарь не хешируемый) декоратор
+
+# Если уже считали - вернём,
+# если ещё не - посчитаем и запомним
+def memoized(func):
+    cache = {}
+
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        key = args, kwargs
+        if key not in cache:
+            cache[key] = func(*args, **kwargs)
+        return cache[key]
+    return inner
+```
+```python
+# Функция Аккермана и @memoized
+def ackermann(m, n):
+    if not m:
+        return n + 1
+    elif not n:
+        return ackermann(m - 1, 1)
+    else:
+        return ackermann(m - 1, ackermann(m, n - 1))
+
+# >>> ackermann(3, 4)
+# TypeError: unhashable type: 'dict'
+```
+```python
+# Работающий декоратор
+# Частное решение проблемы:
+def memoized(func):
+    cache = {}
+
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        key = args + tuple(sorted(kwargs.items()))
+        if key not in cache:
+            cache[key] = func(*args, **kwargs)
+        return cache[key]
+    return inner
+
+ackermann(3, 4)
+# 125
+```
+Нет универсального и быстрого решения. Можно сериализовывать аргументы в строку, например, через str или, что более осмысленно, через pickle
