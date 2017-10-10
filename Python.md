@@ -1059,3 +1059,61 @@ ackermann(3, 4)
 # 125
 ```
 Нет универсального и быстрого решения. Можно сериализовывать аргументы в строку, например, через str или, что более осмысленно, через pickle
+
+## Использование декораторов: @deprecated
+```python
+def deprecated(func):
+    code = func.__code__
+    warnings.warn_explicit(
+        func.__name__ + "is deprecated.",
+        category=DeprecationWarning,
+        filename=code.co_filename,
+        lineno=co_firstlineno + 1)
+    return func
+
+
+@deprecated
+def identity(x):
+    return x
+
+# <stdin>:2: DeprecationWarning: identity is deprecated.
+# В момент импорта, в момент компиляции в байт-код
+```
+
+## Использование декораторов: контракты pre и post
+* Контрактное программирование - способ проектирования программ, основывающийся на формальном описании интерфейсов в терминах предусловий, постусловий и инвариантов.
+* В Python контрактное программирование можно реализовать в виде библиотеки декораторов:
+https://pypi.python.org/pypi/contracts
+```python
+# Проверка что аргумент логарифма не отрицателен
+>>> @pre(lambda x: x >= 0, "negative argument")
+... def checked_log(x):
+...     pass
+...
+# Проверка что функция NaN не вернула
+# Декоратор можно записать в переменную
+>>> is_not_nan = post(lambda r: not math.isnan(r), "not a number")
+>>> @is_not_nan
+... def something_useful():
+...     pass
+...
+```
+### Реализация @pre
+```python
+def pre(cond, message):
+    def wrapper(func):
+        @functools.wraps(func)
+        def inner(*args, **kwargs):
+            assert cond(*args, **kwargs), message
+            return func(*args, **kwargs)
+        return inner
+    return wrapper
+
+
+@pre(lambda r: r >= 0, "negative argument")
+def checked_log(x):
+    return math.log(x)
+
+# checked_log(-42)
+# AssertionError: negative argument
+```
