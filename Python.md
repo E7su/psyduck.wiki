@@ -876,3 +876,35 @@ def trace(handle):
         return inner
     return decorator
 ```
+
+## Декораторы с аргументами: @with_arguments
+* Можно обобщить логику декоратора с аргументами в виде декоратора with_arguments
+```python
+def with_arguments(deco):
+    @functools.wraps(deco)
+    def wrapper(*dargs, **dkwargs):
+        def decorator(func):
+            result = deco(func, *dargs, **dkwargs)
+            functools.update_wrapper(result, func)
+            return result
+        return decorator
+    return wrapper
+```
+* Что происходит:
+1. with_arguments принимает декоратор deco и должна вернуть декоратор
+2. заворачивает его во wrapper, так как deco - декоратор с аргументами, а затем в decorator
+3. decorator конструирует новый декоратор с помощью deco и копирует в него внутренние атрибуты функции func
+
+## Декораторы с аргументами: человечный trace
+```python
+@with_arguments
+def trace(func, handle):
+    def inner(*args, **kwargs):
+        print(func.__name__, args, kwargs, file=handle)
+        return func(*args, **kwargs)
+    return inner
+
+@trace(sys.stderr)
+def identity(x):
+    return x
+```
