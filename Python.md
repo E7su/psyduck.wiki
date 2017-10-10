@@ -908,3 +908,22 @@ def trace(func, handle):
 def identity(x):
     return x
 ```
+
+## Декораторы с опциональными аргументами: магическая версия
+```python
+# Тут декоратор может быть с аргументами или без них,
+# есть обработка обоих случаев
+
+# lambda выполняет функцию deco из предыдущих примеров 
+def trace(func=None, *, handle=sys.stdout):
+    # со скобками
+    if func is None:
+        return lambda func: trace(func, handle=handle)
+
+    # без скобок
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        print(func.__name__, args, kwargs)
+        return func(*args, **kwargs)
+    return inner
+```
