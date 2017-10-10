@@ -1117,3 +1117,55 @@ def checked_log(x):
 # checked_log(-42)
 # AssertionError: negative argument
 ```
+### Реализация @post
+```python
+# В post assert после применения функции
+def post(cond, message):
+    def wrapper(func):
+        @functools.wraps(func)
+        def inner(*args, **kwargs)
+            result = func(*args, **kwargs)
+            assert cond(result), message
+            return result
+        return inner
+    return wrapper
+
+
+@post(lambda x: not math.isnan(x), "not a number")
+def something_useful():
+    return float("nan")
+
+# >>> something_useful()
+# AssertionError: not a numbet
+```
+
+## Цепочки декораторов
+* Синтаксис Python разрешает одновременное применение нескольких декораторов
+* Порядок декораторов имеет значение:
+```python
+>>> def square(func):
+...     return lambda x: func(x * x)
+...
+>>> def addsome(func)
+...    return lambda x: func(x + 42)
+...
+>>> # identity = square(addsome(identity))  Поэтому выполнится сверху вниз
+>>> @square
+... @addsome
+... def identity(x):
+...     return x
+...
+>>> identity(2)
+46
+>>> # ============================================================
+>>> @addsome
+... @square
+... def identity(x):
+...     return x
+...
+>>> identity(2)
+1936
+```
+https://wiki.python.org/moin/PythonDecoratorLibrary
+
+## Модуль functools
