@@ -1,3 +1,77 @@
+## Install virtualenv on python2
+```
+python2 -m pip install virtualenv
+virtualenv --python=/usr/bin/python2.6 venv
+```
+
+## Activate venv
+```
+source venv/bin/activate
+```
+## Install requirements
+```
+pip install -r requirements.txt
+```
+
+## Run autotests
+```
+python -m pytest -v tests/test_generator.py
+```
+
+## Exception hierarchy
+```
+BaseException
+ +-- SystemExit
+ +-- KeyboardInterrupt
+ +-- GeneratorExit
+ +-- Exception
+      +-- StopIteration
+      +-- StandardError
+      |    +-- BufferError
+      |    +-- ArithmeticError
+      |    |    +-- FloatingPointError
+      |    |    +-- OverflowError
+      |    |    +-- ZeroDivisionError
+      |    +-- AssertionError
+      |    +-- AttributeError
+      |    +-- EnvironmentError
+      |    |    +-- IOError
+      |    |    +-- OSError
+      |    |         +-- WindowsError (Windows)
+      |    |         +-- VMSError (VMS)
+      |    +-- EOFError
+      |    +-- ImportError
+      |    +-- LookupError
+      |    |    +-- IndexError
+      |    |    +-- KeyError
+      |    +-- MemoryError
+      |    +-- NameError
+      |    |    +-- UnboundLocalError
+      |    +-- ReferenceError
+      |    +-- RuntimeError
+      |    |    +-- NotImplementedError
+      |    +-- SyntaxError
+      |    |    +-- IndentationError
+      |    |         +-- TabError
+      |    +-- SystemError
+      |    +-- TypeError
+      |    +-- ValueError
+      |         +-- UnicodeError
+      |              +-- UnicodeDecodeError
+      |              +-- UnicodeEncodeError
+      |              +-- UnicodeTranslateError
+      +-- Warning
+           +-- DeprecationWarning
+           +-- PendingDeprecationWarning
+           +-- RuntimeWarning
+           +-- SyntaxWarning
+           +-- UserWarning
+           +-- FutureWarning
+	   +-- ImportWarning
+	   +-- UnicodeWarning
+	   +-- BytesWarning
+```
+
 ## Dict to string
 ```python
 ''.join('{}{}'.format(key, val) for key, val in adict.items())
@@ -680,7 +754,7 @@ map(lambda *args, argf)
 * Наличие элементов функционального программирования позволяет компактно выражать вычисления
 * В Python есть типичные для функциональных языков:
 *  * анонимные функции lambda,
-*  * функции map, filter и zip,  
+*  * функции map, filter и zip,  
 *  * генераторы списков.
 * Синтаксис Python также поддерживает генерацию других типов коллекций: множеств и словарей
 
