@@ -712,3 +712,13 @@ def something_useful(arg, **options):
     Optional longer description of the function behaviour.
     """
 ```
+
+## PEP-8 tools
+```
+pip install pep8
+pep8 ./file.py
+```
+```
+pip install autopep8
+autopep8 -v ./file.py
+```
