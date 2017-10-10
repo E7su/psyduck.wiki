@@ -722,3 +722,157 @@ pep8 ./file.py
 pip install autopep8
 autopep8 -v ./file.py
 ```
+
+# Декораторы и модуль functools
+## Синтаксис использования декораторов
+* Декоратор - функция, которая принимает другую функцию и что-то возвращает
+```python
+>>> @trace
+... def foo(x):
+...     return 42
+...
+```
+* Аналогичная по смыслу версия без синтаксического сахара
+```python
+>>> def foo(x):
+...     return 42
+...
+>>> foo = trace(foo)
+```
+* По имени foo будет доступно то, что вернула функция trace. Это и есть результат применения декоратора
+* Возвращаемый объект может быть любого типа
+
+## Пример синтаксиса
+* Декоратор trace выводит на экран сообщение с информацией о вызове декорируемой функции
+```python
+# Возвращает имя функции и аргументы, с которыми она была вызвана
+>>> def trace(func):
+...     def inner(*args, **kwargs):
+...         print(func.__name__, args, kwargs)
+...         return func(*args, **kwargs)
+...     return inner
+```
+* Применим его к тождетсвенной функции
+```python
+>>> @trace
+... def identity(x):
+...     "I do nothing useful."
+...     return x
+...
+>>> identity(42)
+identity(42, ) {}
+42
+```
+## Что можно допилить в этой функции:
+* Проблема c help и атрибутами декорируемой функции
+```python
+>>> help(identity)
+Help on function inner in module __main__:
+
+inner(*args, **kwargs)
+
+```
+* Возможность глобально отключать trace без лишних телодвижений
+* Явное указание файла при использовании trace
+```python
+>>> @trace
+... def identity(x):
+...    return x
+```
+* Использование sys.stdout для вывода по умолчанию
+
+## Декоратор и help: проблема
+```python
+>>> def identity(x):
+...     "I do nothing useful"
+...     return x
+...
+>>> identity.__name__, identity.__doc__
+('identity', 'I do nothing useful.')
+>>> identity = trace(identity)
+>>> identity.__name__, identity.__doc__
+('inner', None)
+```
+__module__
+У любой функции в Python есть атрибут __module__, содержащий имя модуля, в котором функция была определена. Для функций, определённых в интерпретаторе, например:
+```python
+>>> identity.__module__
+'__main__'
+```
+
+## Декораторы и help: модуль functools
+* В модуле functools из стандартной библиотеки Python есть функция, реализующая логику копирования внутренних атрибутов
+```python
+import functools
+
+    def trace(func):
+        def inner(*args, **kwargs):
+            print(func.__name__, args, kwargs)
+            return func(args, kwargs)
+        functools.update_wrapper(inner, func)
+        return inner
+```
+* То же самое можно сделать с помощью декоратора wraps
+```python
+def trace(func):
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        print(func.__name__, args, kwargs)
+        return func(args, kwargs)
+    return inner
+```
+
+## Отключение применения декоратора
+* Заведём глобальную переменную trace_enabled и с её помощью будем отключать и включать trace
+```python
+trace_enabled = False
+
+
+def trace(func):
+    @functools.wraps(func)
+    def inner(*args, **kwargs):
+        print(func.__name__, args, kwargs)
+        return func(*args, **kwargs)
+    return inner if trace_enabled else func
+```
+* Если trace выключен, то результатом применения декоратора является сама функция func - никаких дополнительных действий в момент её исполнения производиться не будет
+
+## Декораторы с аргументами: синтаксис
+```python
+@trace
+def identity():
+    return x
+
+# ==
+
+def identity(x):
+    return x
+
+identity = trace(identity)
+```
+* Для декораторов с аргументами эквивалентность сохраняется
+```python
+@trace(sys.stderr)
+def identity(x):
+    return x
+
+# ==
+
+def identity(x):
+    return x
+
+deco = trace(sys.stderr)
+identity = deco(identity)
+```
+
+## Декоратор с аргументами: реализация
+```python
+def trace(handle):
+    def decorator(func):
+        @functools.wraps(func)
+        def inner(*args, **kwargs):
+            print(func.__name__, args, kwargs, file=handle)
+            return func(*args, **kwargs)
+        return inner
+    return decorator
+```
