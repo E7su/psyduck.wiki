@@ -1242,4 +1242,28 @@ def something_useful():
 ```
 https://wiki.python.org/moin/PythonDecoratorLibrary
 
-## Модуль functools
+# Модуль functools
+## Модуль functools: lru_cache
+* Это декоратор
+* Родственник уже рассмотренного memoized, сохраняющий фиксированное количество последних вызовов
+* lru_cache с функцией Аккермана:
+```python
+>>> @functools.lru_cache(maxsize=64)
+... def ackermann(m, n):
+...     # ...
+...
+>>> ackermann(3, 4)
+125
+
+# сколько раз попали в кэш, сколько не попали, размер кэша
+>>> ackermann.cache_info()
+CacheInfo(hits=65, misses=315, maxsize=64, currsize=64)
+```
+* Можно не ограничивать количество сохраняемых вызовов, тогда мы получим в точности поведение memoized:
+```python
+# MemoryLeak
+>>> @functools.lru_cache(maxsize=None)
+... def ackermann(m, n):
+...     # ...
+...
+```
