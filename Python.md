@@ -13,6 +13,16 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Какой web-сервер обслуживает url?
+Название web-сервера можно узнать из заголовка Server ﻿HTTP ответа.
+```python
+
+>>> from requests import get
+>>> get('https://stepic.org/favicon.ico').headers['Server']
+'nginx/1.10.3'
+```
+wget -r -k -l 7 -p -E -nc https://stepik.org/explore
+
 ## Run autotests
 ```
 python -m pytest -v tests/test_generator.py
