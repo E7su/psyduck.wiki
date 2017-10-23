@@ -94,3 +94,16 @@ git push origin master <tag>
 ```
 git remote add origin git://
 ```
+
+## Two commits -> one commit
+```
+git rebase -i HEAD~2
+```
+```
+squash newest_commit
+pick oldest_commit
+```
+### If something was wrong:
+```
+git rebase --amend
+```
