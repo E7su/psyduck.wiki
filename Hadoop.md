@@ -356,3 +356,8 @@ cd presto-PRESTO_WORKER
 
 ## Compile Apache Hadoop on Linux
 http://www.ercoppa.org/posts/how-to-compile-apache-hadoop-on-ubuntu-linux.html
+
+# Get list of the alive DataNodes
+```
+yarn node -list
+```
