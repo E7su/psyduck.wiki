@@ -379,3 +379,9 @@ docker build -t spark_image .
 ```
 docker run -it --rm -v /usr/lib/spark2/spark2/:/usr/lib/spark2/spark2 spark_image 
 ```
+
+
+# Сохранить Docker контейнер чтобы поделиться с друзьями
+```
+docker save django -o django_ing
+```
