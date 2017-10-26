@@ -12,6 +12,25 @@ source venv/bin/activate
 ```
 pip install -r requirements.txt
 ```
+Установка
+Устанавливаем последнюю версию pip в систему, можно делать разными способами, рекомендую также использовать virtualenv:
+
+apt-get install python-pip
+
+pip install -U pip
+
+Для последних версий MySQL-python требуется версия distribute >= 0.6.28, поэтому обновляем его тоже:
+
+pip install -U distribute>=0.6.28
+
+Затем, устанавливаем требуемые dev-пакеты:
+
+apt-get install python-dev libmysqlclient-dev
+
+Устанавливаем MySQL-python:
+
+pip install MySQL-python
+
 
 ## Какой web-сервер обслуживает url?
 Название web-сервера можно узнать из заголовка Server ﻿HTTP ответа.
