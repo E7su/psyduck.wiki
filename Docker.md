@@ -385,3 +385,13 @@ docker run -it --rm -v /usr/lib/spark2/spark2/:/usr/lib/spark2/spark2 spark_imag
 ```
 docker save django -o django_ing
 ```
+
+## Remove all stopped containers.
+```
+docker rm $(docker ps -a -q)
+```
+
+## Remove all untagged images
+```
+docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
+```
