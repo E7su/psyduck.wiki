@@ -1621,3 +1621,7 @@ True
 True
 ```
 
+# Django
+```
+django-admin startproject project
+```
