@@ -12,6 +12,10 @@ source venv/bin/activate
 ```
 pip install -r requirements.txt
 ```
+## Recall that you can check the packages used by the current environment with
+```
+pip freeze
+```
 Установка
 Устанавливаем последнюю версию pip в систему, можно делать разными способами, рекомендую также использовать virtualenv:
 
