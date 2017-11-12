@@ -1629,3 +1629,15 @@ True
 ```
 django-admin startproject project
 ```
+
+# Work with any database
+```python
+# PEP-0249
+import MySQLdb
+
+db = MySQLdb.connect(host="localhost", user="joe", passwd="moonpie", db="things")
+cursor = db.cursor()
+# запросы с использованием cursor
+db.commit()
+db.close() 
+```
