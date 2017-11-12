@@ -1641,3 +1641,25 @@ cursor = db.cursor()
 db.commit()
 db.close() 
 ```
+```python
+cursor.execute("""update users set age = age + 1 where name = %s""", (name,))
+cursor.execute("select * from users")
+users = cursor.fetchall()
+cursor.execute("""select * from users where name = %s""", (name,))
+user = cursor.fetchone()
+```
+### Вставка многих записей
+```python
+cursor.executemany(
+    "INSERT INTO users (name, age) VALUES (%s, %s)",
+    [
+        ("Igor", 18),
+        ("Petr", 16),
+        ("Dasha", 17)
+    ]
+)
+db.commit()
+db.close()
+```
+```python
+```
