@@ -1661,5 +1661,78 @@ cursor.executemany(
 db.commit()
 db.close()
 ```
+## Django DB
+### Прямой доступ к базе
 ```python
+from django.db import connection, connections
+
+cur = connection.cursor()
+cur.execute("select * from tbl limit 10")
+
+default_cur = connections['default'].cursor()  # default - имя db из конфига приложения
+default_cur.execute("select * from tbl2 limit 10")
+another_cur = connections['another'].cursor()
+another_cur.execute("select * from tbl2 limit 10")
 ```
+### Полезные утилиты
+• ./manage.py validate - проверить структуру моделей
+• ./manage.py syncdb - создать таблицы в базе (1 раз)
+• ./manage.py shell - запустить python shell
+• ./manage.py dbshell - запустить клиент базы данных
+
+Django - SQL
+класс Модели - Таблица
+объект модели - строка таблицы
+QuerySet - запрос
+
+```python
+# ORM vs SQL
+cursor.execute('select * from users where age > 18')
+for user in cursor.fetchall():
+    pk, name, age = user
+    print name
+
+for user in User.objects.filter(age__gt=18):
+    print user.name
+```
+
+# Модели Django
+```python
+class Post(models.Model):
+    title = models.CharField(max_length=255)
+    content = models.TextField()
+    creation_date = models.DateTimeField(blank=True)
+
+    
+    def __unicode__(self):
+        return self.title
+    
+    
+    def get_absolute_url(self):
+        return '/post/%d/' % self.pk
+    
+    
+    class Meta:
+        db_table = 'blogposts'
+        ordering = ['-creation_date']
+```
+### Типы полей
+```python
+Django - MySQL
+CharField - VARCHAR(N)
+EmailField
+TextField - LONGTEXT
+BooleanField - TINYINT(1)
+IntegerField - INT(11)
+DateField - DATE
+DateTimeField - DATETIME
+```
+### Свойства полей
+• blank - поле может быть пустым
+• null - при этом хранится в базе как NULL
+• max_length - максимальная длина поля
+• primary_key - это поле - первичный ключ
+• unique - поле уникально
+• db_index - для этого поля нужен индекс в базе
+• default - значение по-умолчанию
+• choices - варианты значений
