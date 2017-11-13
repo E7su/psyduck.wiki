@@ -375,3 +375,8 @@ cd /usr/bin/maxvolpy
 apt-get install python3-setuptools
 python3 setup.py install
 ```
+
+### find in path
+```
+find -iname "имя файла"
+```
