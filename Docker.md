@@ -395,3 +395,8 @@ docker rm $(docker ps -a -q)
 ```
 docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
 ```
+
+## Check docker-compose
+```
+docker-compose logs -f grep-celery
+```
