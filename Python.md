@@ -1736,3 +1736,17 @@ DateTimeField - DATETIME
 • db_index - для этого поля нужен индекс в базе
 • default - значение по-умолчанию
 • choices - варианты значений
+
+
+
+
+## Removing non-printable “gremlin” chars from text files
+```
+import string
+clean = lambda dirty: ''.join(filter(string.printable.__contains__, dirty))
+```
+It simply filters out all non-printable characters from the dirty string it receives.
+```
+>>> len(clean(map(chr, range(0x110000))))
+100
+```
