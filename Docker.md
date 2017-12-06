@@ -404,3 +404,5 @@ docker rmi -f $(docker images --filter "dangling=true" -q --no-trunc)
 ```
 docker-compose logs -f grep-celery
 ```
+
+https://github.com/CentOS/CentOS-Dockerfiles
