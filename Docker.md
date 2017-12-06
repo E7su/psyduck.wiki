@@ -395,6 +395,10 @@ docker rm $(docker ps -a -q)
 ```
 docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
 ```
+or
+```
+docker rmi -f $(docker images --filter "dangling=true" -q --no-trunc)
+```
 
 ## Check docker-compose
 ```
