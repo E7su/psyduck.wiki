@@ -380,3 +380,12 @@ python3 setup.py install
 ```
 find -iname "имя файла"
 ```
+
+# ImportError: No module named 'MySQLdb'
+````
+    easy_install mysql-python (mix os)
+    pip install mysql-python (mix os)
+    apt-get install python-mysqldb (Linux Ubuntu, ...)
+    cd /usr/ports/databases/py-MySQLdb && make install clean (FreeBSD)
+    yum install MySQL-python (Linux Fedora, CentOS ...)
+```
