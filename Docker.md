@@ -406,3 +406,8 @@ docker-compose logs -f grep-celery
 ```
 
 https://github.com/CentOS/CentOS-Dockerfiles
+
+# Все неработающие контейнеры
+```
+docker rm $(docker ps -a -q)
+```
