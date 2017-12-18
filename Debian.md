@@ -70,4 +70,10 @@ pavucontrol
 sudo:x:27:xyz,abc 
 ```
 
+# XFCE
+```
+sudo add-apt-repository ppa:dockbar-main/ppa
+sudo apt-get update
+sudo apt-get install dockbarx
+```
 
