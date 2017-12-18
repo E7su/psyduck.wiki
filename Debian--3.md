@@ -37,7 +37,7 @@ vim /etc/apt/sources.list
 sudo apt-get install vim
 ```
 
-## Поставить дровишки на NVIDIA (Debian 9)
+## Поставить дровишки на NVidia (Debian 9)
 [NVidia on Debian](https://wiki.debian.org/ru/NvidiaGraphicsDrivers#configure)
 Для видеокарт GeForce 4xx и выше (поддерживаемые устройства). Для старых устройств, см. Version 340.105 (legacy GPUs) и Version 304.135 (legacy GPUs).
 
