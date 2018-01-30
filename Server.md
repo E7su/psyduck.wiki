@@ -389,3 +389,8 @@ find -iname "имя файла"
     cd /usr/ports/databases/py-MySQLdb && make install clean (FreeBSD)
     yum install MySQL-python (Linux Fedora, CentOS ...)
 ```
+
+# tcpdump
+```
+tcpdump -i eth0 host graphite-host.com and port 2003
+```
