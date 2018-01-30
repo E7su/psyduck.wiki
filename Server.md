@@ -395,3 +395,9 @@ find -iname "имя файла"
 tcpdump -i eth0 host graphite-host.com and port 2003
 tcpdump -An dst port 2003
 ```
+
+# iptables
+```
+iptables-save > myfile.bp
+iptables-restore
+```
