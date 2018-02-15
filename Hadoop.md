@@ -361,3 +361,6 @@ http://www.ercoppa.org/posts/how-to-compile-apache-hadoop-on-ubuntu-linux.html
 ```
 yarn node -list
 ```
+
+## Hadoop Metrics Filtering
+http://blog.shmuma.ru/2014/10/31/hadoop-metrics-filtering/
