@@ -1750,3 +1750,19 @@ It simply filters out all non-printable characters from the dirty string it rece
 >>> len(clean(map(chr, range(0x110000))))
 100
 ```
+
+
+
+
+
+
+
+
+String to bool
+```
+>>> import json
+>>> json.loads("false".lower())
+False
+>>> json.loads("True".lower())
+True
+```
