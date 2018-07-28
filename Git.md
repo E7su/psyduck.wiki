@@ -67,6 +67,17 @@ git push --force
 git log --graph
 ```
 
+```
+git rebase -i 11330cb0b7811604c76b88e42fcf29cf6724345c
+// change pick -> edit
+git commit --amend --author="Etsu <etsu4296@gmail.com>"
+git log --graph
+git rebase --continue
+git log --graph
+git status
+git push -f
+```
+
 ## For VIM!
 ```
 sudo update-alternatives --config editor
