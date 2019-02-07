@@ -401,3 +401,9 @@ tcpdump -An dst port 2003
 iptables-save > myfile.bp
 iptables-restore
 ```
+
+
+# check jar version
+```
+unzip -p /usr/lib/jmx_prometheus_javaagent/jmx_prometheus_javaagent.jar | less
+```
