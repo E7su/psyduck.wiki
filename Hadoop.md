@@ -365,7 +365,7 @@ yarn node -list
 ## Hadoop Metrics Filtering
 http://blog.shmuma.ru/2014/10/31/hadoop-metrics-filtering/
 
-#HBase
+# HBase
 ```
 echo "balance_switch true" | hbase shell
 curl mymachine:60030/rs-status | grep -i regionbaseinfo -A 100
